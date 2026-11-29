@@ -90,6 +90,18 @@ function cleanUrl(input, soft) {
   u.hash = '';
   return u.href;
 }
+/** An icon is either a public https image address or a small data:image picture (png, webp or jpeg, up to about 15 KB). */
+function cleanIcon(input) {
+  const v = String(input == null ? '' : input).trim();
+  if (!v) return '';
+  if (/^data:/i.test(v)) {
+    if (v.length > 20000 || !/^data:image\/(png|webp|jpeg);base64,[A-Za-z0-9+/]+=*$/.test(v)) fail(400, 'That icon is not valid. Use a small PNG, WebP or JPEG picture.');
+    return v;
+  }
+  const u = cleanUrl(v);
+  if (!/^https:/.test(u)) fail(400, 'The icon address must start with https://.');
+  return u;
+}
 const sha = (s) => crypto.createHash('sha256').update(String(s)).digest('hex');
 const slug = (s) =>
   String(s)
@@ -439,7 +451,7 @@ async function createApp(b, by) {
     const host = hostName(given);
     app = {
       id: linkId(given), kind: 'link', url: given, owner: '', repo: '', ref: '', subdir: '', title: listing.title, description: listing.description, category: listing.category,
-      publisher: host, publisherName: host, publisherUrl: new URL(given).origin, avatar: '', stars: 0, license: '', iconUrl: siteIcon(given), verified: false, files: 0, size: 0,
+      publisher: host, publisherName: host, publisherUrl: new URL(given).origin, avatar: '', stars: 0, license: '', iconUrl: cleanIcon(b.iconUrl) || siteIcon(given), verified: false, files: 0, size: 0,
     };
   } else {
     const info = await verifyRepo(b.repo);
@@ -452,7 +464,7 @@ async function createApp(b, by) {
     if (info.noIndex) {
       const url = given || info.homepage || info.pagesUrl;
       if (!url) fail(400, 'This repository has no index.html. If the app runs online (GitHub Pages, Vercel or similar), enter its website address too and it will be listed as a web app.', { code: 'needs_url' });
-      app = { ...base, id: appId(info), kind: 'link', url, iconUrl: siteIcon(url) };
+      app = { ...base, id: appId(info), kind: 'link', url, iconUrl: cleanIcon(b.iconUrl) || siteIcon(url) };
     } else app = { ...base, id: appId(info), kind: 'repo', iconUrl: info.iconUrl };
   }
   Object.assign(app, {
@@ -837,6 +849,7 @@ route('POST', 'admin/apps/:id/edit', async (req, res, b, ctx) => {
   const a = await needApp(ctx.params.id);
   Object.assign(a, validateListing(b, { partial: true }));
   if (b.featured !== undefined) a.featured = !!b.featured;
+  if (b.iconUrl !== undefined) a.iconUrl = cleanIcon(b.iconUrl) || (a.kind === 'link' ? siteIcon(a.url) : a.iconUrl);
   await jset('app:' + a.id, a);
   invalidate();
   return { ok: true };
