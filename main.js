@@ -75,6 +75,7 @@ const host = {
       await db.putApp(rec);
       await reloadApps();
       toast(`${rec.name} was added to your desktop.`, { kind: 'success', actions: [{ label: 'Open', onClick: () => openApp(rec) }] });
+      record('App added', `${rec.name} was installed from the Store.`, rec);
       let counted = false;
       try {
         counted = !!(await apiPost('store/apps/' + encodeURIComponent(sa.id) + '/download')).counted;
@@ -111,7 +112,10 @@ const host = {
     await db.deleteApp(app.id);
     forgetIcon(app.id);
     await reloadApps();
-    if (!silent) toast(`${app.name} was uninstalled.`, { kind: 'success' });
+    if (!silent) {
+      toast(`${app.name} was uninstalled.`, { kind: 'success' });
+      record('App removed', `${app.name} was uninstalled.`);
+    }
   },
   async rename(app, name) {
     app.name = name;
@@ -632,6 +636,14 @@ function buildTaskbar() {
     netBtn.replaceChildren(ico(navigator.onLine ? 'wifi' : 'wifioff', 18));
     netBtn.title = navigator.onLine ? 'Online' : 'Offline';
   };
+  let netSeen = navigator.onLine;
+  const netNote = () => {
+    if (netSeen === navigator.onLine) return;
+    netSeen = navigator.onLine;
+    record(netSeen ? 'Back online' : 'You are offline', netSeen ? 'Your connection is back. Store and web shortcuts work again.' : 'Installed apps still work. The Store and web shortcuts need internet.');
+  };
+  addEventListener('online', netNote);
+  addEventListener('offline', netNote);
   addEventListener('online', syncNet);
   addEventListener('offline', syncNet);
   syncNet();
@@ -796,12 +808,16 @@ function setBadge(n, reset) {
   bellBadge.hidden = !unread;
   bellBadge.textContent = unread > 9 ? '9+' : unread;
 }
-export function notify(title, body, app) {
+/** Adds an entry to the notification list without a pop-up (used for things that already show their own message). */
+function record(title, body, app) {
+  notify(title, body, app, true);
+}
+export function notify(title, body, app, quiet) {
   notifications.unshift({ title, body, app, time: Date.now() });
   notifications.length = Math.min(notifications.length, 50);
   if (panel?.name === 'notif') panel.el.replaceWith((panel.el = notifPanel().el));
   else setBadge(1);
-  if (settings.get('notifications')) toast(body, { title, timeout: 5000, iconName: 'bell' });
+  if (!quiet && settings.get('notifications')) toast(body, { title, timeout: 5000, iconName: 'bell' });
 }
 
 function calPanel() {
@@ -965,6 +981,7 @@ async function boot() {
   if (settings.get('lockOnStart') && hasPin()) showLock();
   const hadInstallLink = location.hash.startsWith('#install='); // handleDeepLink clears the hash
   handleDeepLink();
+  record('Welcome to WebOS', 'Open the Store to find apps, or right-click the desktop to add a web shortcut. Tip: press Alt+A for the start menu.');
   if (settings.get('firstRun')) {
     settings.set('firstRun', false);
     if (!apps.length && !hadInstallLink) setTimeout(showWelcome, 450);

@@ -171,8 +171,8 @@ html[data-tblabels="on"] .tb-btn .tb-label { display: block; }
 html[data-tbpos="top"] .tb-btn.running::after { bottom: auto; top: 3px; }
 .tb-btn.running.active::after { width: 16px; background: var(--accent); }
 .tb-btn.min-state { opacity: .7; }
-.tb-start { color: var(--accent); }
-.tb-start .logo { width: 24px; height: 24px; }
+.tb-start { color: var(--accent); width: 42px; padding: 0; }
+.tb-start .logo { width: 28px; height: 28px; display: block; }
 #tb-items { flex: 1; min-width: 0; display: flex; align-items: center; gap: 2px; justify-content: center; overflow-x: auto; scrollbar-width: none; }
 #tb-items::-webkit-scrollbar { display: none; }
 html[data-tbalign="left"] #tb-items { justify-content: flex-start; }
@@ -214,6 +214,7 @@ html[data-tbalign="center"] .panel.start { left: 50%; transform: translateX(-50%
 .me b { display: block; font-weight: 600; font-size: .8125rem; line-height: 1.2; }
 .me small { color: var(--muted); font-size: .7rem; }
 .none { color: var(--muted); text-align: center; padding: 2rem 1rem; }
+.nitem { animation: none; }
 
 .nitem { display: flex; gap: .7rem; padding: .7rem; border-radius: var(--r); background: var(--surface-2); margin-bottom: .5rem; align-items: flex-start; }
 .nitem .tile { --tile: 32px; }
@@ -444,7 +445,7 @@ html[data-blur="off"] #lock { background: #0b0e16; }
 .about .tag { max-width: 420px; color: var(--muted); }
 .about-card { width: min(440px, 100%); margin-top: 1.5rem; text-align: left; }
 .about-card .row-text span a { font-weight: 500; }
-.about .small { margin-top: 1.5rem; color: var(--faint); font-size: .75rem; }
+.about > .small { margin-top: 1.5rem; color: var(--faint); font-size: .75rem; }
 
 /* ------------------------------------------------------------ responsive */
 @media (max-width: 720px) {

@@ -9,7 +9,7 @@ Install websites as apps, open them in windows, add online services as shortcuts
 
 [![Open WebOS](https://img.shields.io/badge/Open-webos.asf.run-4f7cff?style=for-the-badge&logo=googlechrome&logoColor=white)](https://webos.asf.run)
 
-[![Version](https://img.shields.io/badge/version-1.3.1-4f7cff?style=flat-square)](https://github.com/tasmon/WebOS)
+[![Version](https://img.shields.io/badge/version-1.3.2-4f7cff?style=flat-square)](https://github.com/tasmon/WebOS)
 [![License: MIT](https://img.shields.io/badge/license-MIT-64748b?style=flat-square)](LICENSE)
 [![Installable PWA](https://img.shields.io/badge/installable-PWA-8b5cf6?style=flat-square)](#-install-webos-itself)
 [![Works offline](https://img.shields.io/badge/works-offline-22c55e?style=flat-square)](#-works-offline)
