@@ -1,4 +1,5 @@
 // WebOS — web shortcuts: add any website as an app icon that opens in a WebOS window (or its own browser window).
+import { resizeImage } from './icon-pick.js';
 import { h, ico, modal, toast } from './ui.js';
 import { getApp, putApp } from './db.js';
 
@@ -121,6 +122,57 @@ export function openShortcutDialog(opts = {}) {
   mode.value = editing && editing.openIn === 'window' ? 'window' : 'popup';
   const hint = h('div', { class: 'hint-box', hidden: true });
   const err = h('div', { class: 'form-err', role: 'alert', hidden: true });
+  // Optional own icon: a picture from the device, or an explicit online lookup
+  let iconBlob = editing ? editing.icon || null : null;
+  let favicon = editing ? editing.favicon || '' : '';
+  let iconTouched = false;
+  const iconPrev = h('div', { class: 'wa-icon-prev' });
+  const iconFile = h('input', { type: 'file', accept: 'image/*', hidden: true });
+  const iconMsg = h('div', { class: 'hint' });
+  let prevUrl = '';
+  const drawIcon = () => {
+    if (prevUrl) URL.revokeObjectURL(prevUrl);
+    prevUrl = '';
+    if (iconBlob) {
+      prevUrl = URL.createObjectURL(iconBlob);
+      iconPrev.replaceChildren(h('img', { src: prevUrl, alt: '' }));
+    } else if (favicon) iconPrev.replaceChildren(h('img', { src: favicon, alt: '', referrerpolicy: 'no-referrer', onerror: (e) => e.target.replaceWith(h('span', null, '?')) }));
+    else iconPrev.replaceChildren(h('span', null, '?'));
+  };
+  const iconPick = h('button', { class: 'btn', type: 'button' }, 'Choose picture…');
+  const iconFind = h('button', { class: 'btn', type: 'button' }, 'Find online');
+  const iconReset = h('button', { class: 'btn', type: 'button' }, 'Reset');
+  iconPick.onclick = () => iconFile.click();
+  iconFile.onchange = async () => {
+    if (!iconFile.files[0]) return;
+    try {
+      iconBlob = await resizeImage(iconFile.files[0], 128);
+      iconTouched = true;
+      iconMsg.textContent = '';
+    } catch (e) {
+      iconMsg.textContent = e.message;
+    }
+    iconFile.value = '';
+    drawIcon();
+  };
+  iconFind.onclick = () => {
+    const u = normalizeUrl(url.value);
+    if (!u) return (iconMsg.textContent = 'Enter the website address first.');
+    iconBlob = null;
+    favicon = 'https://icons.duckduckgo.com/ip3/' + hostOf(u) + '.ico';
+    iconTouched = true;
+    iconMsg.textContent = 'Looked up through DuckDuckGo. If it still looks wrong, choose your own picture.';
+    drawIcon();
+  };
+  iconReset.onclick = () => {
+    const u = normalizeUrl(url.value);
+    iconBlob = null;
+    favicon = u ? faviconOf(u) : '';
+    iconTouched = true;
+    iconMsg.textContent = '';
+    drawIcon();
+  };
+  drawIcon();
   let nameTouched = !!(editing || opts.name);
   let modeTouched = !!editing;
 
@@ -152,6 +204,7 @@ export function openShortcutDialog(opts = {}) {
       h('label', { class: 'field' }, h('span', { class: 'field-label' }, 'Website address'), url),
       h('label', { class: 'field' }, h('span', { class: 'field-label' }, 'Name'), name),
       h('label', { class: 'field' }, h('span', { class: 'field-label' }, 'Open it'), mode),
+      h('div', { class: 'field' }, h('span', { class: 'field-label' }, 'Icon'), h('div', { class: 'row', style: 'gap:8px;align-items:center;flex-wrap:wrap' }, iconPrev, iconPick, iconFind, iconReset, iconFile), iconMsg),
       hint,
       err
     ),
@@ -170,8 +223,14 @@ export function openShortcutDialog(opts = {}) {
           }
           const nm = (name.value.trim() || niceName(u)).slice(0, 60);
           let rec;
-          if (editing) rec = { ...editing, name: nm, url: u, sourceUrl: u, description: editing.storeId ? editing.description : hostOf(u), openIn: mode.value, favicon: faviconOf(u), updatedAt: Date.now() };
-          else rec = await newLinkRecord({ url: u, name: nm, openIn: mode.value });
+          if (editing) rec = { ...editing, name: nm, url: u, sourceUrl: u, description: editing.storeId ? editing.description : hostOf(u), openIn: mode.value, favicon: iconTouched ? favicon : faviconOf(u), icon: iconBlob, updatedAt: Date.now() };
+          else {
+            rec = await newLinkRecord({ url: u, name: nm, openIn: mode.value });
+            if (iconTouched) {
+              rec.icon = iconBlob;
+              if (favicon) rec.favicon = favicon;
+            }
+          }
           await putApp(rec);
           api.close(rec);
           return false;

@@ -1,4 +1,5 @@
 // WebOS — the Store: browse, install, rate and request apps. Only GitHub apps approved by the admin are listed.
+import { iconDataUrl } from './icon-pick.js';
 import { h, ico, toast, confirmBox, promptBox } from './ui.js';
 import { OS } from './config.js';
 import { tileColor } from './tile.js';
@@ -40,7 +41,7 @@ function appIcon(a, size = 56) {
     t.replaceChildren(h('span', { class: 'ltr' }, ([...(a.title || '?')][0] || '?').toUpperCase()));
     t.style.background = tileColor(a.title);
   };
-  if (a.iconUrl && (SAFE_IMG.test(a.iconUrl) || (a.kind === 'link' && /^https:\/\//.test(a.iconUrl)))) {
+  if (a.iconUrl && (SAFE_IMG.test(a.iconUrl) || (a.kind === 'link' && /^https:\/\//.test(a.iconUrl)) || /^data:image\/(png|webp|jpeg);base64,/.test(a.iconUrl))) {
     const img = h('img', { src: a.iconUrl, alt: '', draggable: 'false', loading: 'lazy', referrerpolicy: 'no-referrer' });
     img.addEventListener('error', letter);
     t.append(img);
@@ -515,6 +516,29 @@ export function buildStore(host, startArg) {
     const desc = h('textarea', { class: 'input textarea', rows: '4', maxlength: '500', placeholder: 'What does it do? (at least 20 characters)' });
     const cat = h('select', { class: 'select full' }, st.meta.categories.map((c) => h('option', { value: c }, c)));
     const err = errBox();
+    let iconData = '';
+    const iconPrev = h('div', { class: 'st-icon-prev' });
+    const iconFile = h('input', { type: 'file', accept: 'image/*', hidden: true });
+    const iconPick = h('button', { class: 'btn', type: 'button' }, 'Choose a picture…');
+    const iconClear = h('button', { class: 'btn', type: 'button', hidden: true }, 'Remove');
+    const drawIcon = () => {
+      iconPrev.replaceChildren(iconData ? h('img', { src: iconData, alt: '' }) : h('span', null, 'Auto'));
+      iconClear.hidden = !iconData;
+    };
+    iconPick.onclick = () => iconFile.click();
+    iconClear.onclick = () => ((iconData = ''), drawIcon());
+    iconFile.onchange = async () => {
+      if (!iconFile.files[0]) return;
+      try {
+        iconData = await iconDataUrl(iconFile.files[0]);
+      } catch (e) {
+        showErr(err, e);
+      }
+      iconFile.value = '';
+      drawIcon();
+    };
+    drawIcon();
+    const iconField = h('div', { class: 'field' }, h('span', { class: 'field-label' }, 'Icon (optional)'), h('div', { class: 'row', style: 'gap:10px;align-items:center;flex-wrap:wrap' }, iconPrev, iconPick, iconClear, iconFile), h('div', { class: 'hint' }, 'If you leave this empty, the icon of the website is used. Add your own if it does not show.'));
     const ok = h('div', { class: 'st-okbox', hidden: true });
     const go = h('button', { class: 'btn primary', type: 'button' }, ico('send', 15), 'Send request');
     const repoField = field('GitHub repository', repo, 'The publisher name shown in the Store comes from the GitHub account that owns it.');
@@ -534,10 +558,12 @@ export function buildStore(host, startArg) {
       err.hidden = true;
       ok.hidden = true;
       try {
-        const r = await post('store/submit', { kind, repo: repo.value, url: site.value, title: title.value, description: desc.value, category: cat.value });
+        const r = await post('store/submit', { kind, repo: repo.value, url: site.value, title: title.value, description: desc.value, category: cat.value, iconUrl: iconData });
         ok.hidden = false;
         ok.replaceChildren(ico('check', 18), h('span', null, r.kind === 'link' ? 'Request sent as a web app. It will be reviewed before it appears in the Store.' : r.verified ? 'Request sent. The repository checked out and is now waiting for approval.' : 'Request sent. We could not fully check the repository just now, so it will be reviewed by hand.'));
         repo.value = site.value = title.value = desc.value = '';
+        iconData = '';
+        drawIcon();
         loadSubs();
       } catch (e) {
         showErr(err, e);
@@ -552,7 +578,7 @@ export function buildStore(host, startArg) {
       } catch {}
     }
     draw();
-    body.append(h('div', { class: 'st-center wide' }, intro, h('div', { class: 'st-auth' }, seg, repoField, siteField, field('App name', title), field('Description', desc), field('Category', cat), err, ok, h('div', { class: 'row' }, go, mailLink)), h('div', { class: 'st-auth' }, h('h3', { class: 'st-h' }, 'Your recent requests'), subs)));
+    body.append(h('div', { class: 'st-center wide' }, intro, h('div', { class: 'st-auth' }, seg, repoField, siteField, field('App name', title), field('Description', desc), field('Category', cat), iconField, err, ok, h('div', { class: 'row' }, go, mailLink)), h('div', { class: 'st-auth' }, h('h3', { class: 'st-h' }, 'Your recent requests'), subs)));
     loadSubs();
   }
 

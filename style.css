@@ -784,3 +784,7 @@ a.btn.primary { color: var(--accent-fg); }
 .tile path.g-hi.g-fillnone { stroke: #ffc94d; }
 .tile .g-txt { fill: #fff6e8; font: 800 9px/1 var(--font); letter-spacing: .02em; }
 .tile .g-txt.big { fill: var(--c); font-size: 22px; }
+
+/* icon pickers (web shortcut dialog, Store request form) */
+.wa-icon-prev, .st-icon-prev { width: 44px; height: 44px; border-radius: 11px; background: var(--panel-2, rgba(128,128,128,.15)); border: 1px solid var(--line, rgba(128,128,128,.3)); display: grid; place-items: center; overflow: hidden; flex: none; font-size: 12px; opacity: .95; }
+.wa-icon-prev img, .st-icon-prev img { width: 100%; height: 100%; object-fit: contain; }

@@ -71,7 +71,7 @@ const host = {
   async installFromStore(sa) {
     if (sa.kind === 'link') {
       // web apps are added as shortcuts that open in their own browser tab: nothing is downloaded
-      const rec = await newLinkRecord({ url: sa.url, name: sa.title, openIn: 'popup', description: sa.description, extra: { storeId: sa.id, author: sa.publisherName || '' } });
+      const rec = await newLinkRecord({ url: sa.url, name: sa.title, openIn: 'popup', description: sa.description, extra: { storeId: sa.id, author: sa.publisherName || '', ...(sa.iconUrl ? { favicon: sa.iconUrl } : {}) } });
       await db.putApp(rec);
       await reloadApps();
       toast(`${rec.name} was added to your desktop.`, { kind: 'success', actions: [{ label: 'Open', onClick: () => openApp(rec) }] });

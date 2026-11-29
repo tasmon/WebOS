@@ -1,6 +1,7 @@
 // WebOS Store admin dashboard (/admin). Sign-in is checked by the server; nothing secret lives in this file.
 import { h } from './ui.js';
 import { get, post, del, ApiError } from './store-api.js';
+import { iconDataUrl } from './icon-pick.js';
 
 const app = document.getElementById('app');
 const CATS = ['Productivity', 'Utilities', 'Games', 'Education', 'Developer tools', 'Design', 'Media', 'Finance', 'Health', 'Other'];
@@ -26,6 +27,45 @@ async function run(btn, fn) {
   } finally {
     btn.disabled = false;
   }
+}
+
+/** An icon chooser: paste an image address, or pick a file (it is shrunk to a small square). value() is undefined until touched. */
+function iconField(current) {
+  let data = null;
+  let touched = false;
+  const url = h('input', { class: 'input', placeholder: 'https://… image address (optional)', value: current && !/^data:/.test(current) ? current : '' });
+  const prev = h('img', { alt: '', style: 'width:44px;height:44px;border-radius:10px;object-fit:contain;background:var(--panel);border:1px solid var(--line)', hidden: !current });
+  if (current) prev.src = current;
+  const file = h('input', { type: 'file', accept: 'image/*', hidden: true });
+  const choose = h('button', { class: 'btn sm', type: 'button' }, 'Choose a file…');
+  const reset = h('button', { class: 'btn sm', type: 'button' }, 'Use the site icon');
+  choose.onclick = () => file.click();
+  file.onchange = async () => {
+    if (!file.files[0]) return;
+    try {
+      data = await iconDataUrl(file.files[0]);
+      touched = true;
+      url.value = '';
+      prev.src = data;
+      prev.hidden = false;
+    } catch (e) {
+      toast(e.message, 'error');
+    }
+  };
+  url.oninput = () => {
+    touched = true;
+    data = null;
+    prev.hidden = !url.value;
+    if (url.value) prev.src = url.value;
+  };
+  reset.onclick = () => {
+    touched = true;
+    data = null;
+    url.value = '';
+    prev.hidden = true;
+  };
+  const el = h('label', { class: 'f' }, 'Icon', h('div', { style: 'display:flex;gap:8px;align-items:center;flex-wrap:wrap' }, prev, choose, reset), url, file);
+  return { el, value: () => (touched ? data || url.value.trim() : undefined) };
 }
 
 /* ----------------------------------------------------------------- login */
@@ -106,13 +146,13 @@ async function dashboard() {
 
 function appCard(a, reload) {
   const box = h('div', { class: 'app' });
+  const isLink = a.kind === 'link';
   const icon = h('div', { class: 'ic' });
-  if (a.iconUrl && (SAFE_IMG.test(a.iconUrl) || (isLink && /^https:\/\//.test(a.iconUrl)))) {
+  if (a.iconUrl && (SAFE_IMG.test(a.iconUrl) || /^data:image\//.test(a.iconUrl) || (isLink && /^https:\/\//.test(a.iconUrl)))) {
     const img = h('img', { src: a.iconUrl, alt: '', referrerPolicy: 'no-referrer' });
     img.onerror = () => icon.replaceChildren([...a.title][0].toUpperCase());
     icon.append(img);
   } else icon.append([...a.title][0].toUpperCase());
-  const isLink = a.kind === 'link';
   const gh = a.owner ? `https://github.com/${a.owner}/${a.repo}` : '';
   const act = (label, cls, fn, confirmText) => {
     const b = h('button', { class: 'btn sm ' + cls, type: 'button' }, label);
@@ -134,13 +174,14 @@ function appCard(a, reload) {
     d.value = a.description;
     const c = h('select', null, CATS.map((x) => h('option', { value: x, selected: x === a.category }, x)));
     const f = h('input', { type: 'checkbox', checked: !!a.featured });
+    const ic = iconField(a.iconUrl);
     const save = h('button', { class: 'btn primary sm', type: 'button' }, 'Save');
     save.onclick = () => run(save, async () => {
-      await post(`admin/apps/${encodeURIComponent(a.id)}/edit`, { title: t.value, description: d.value, category: c.value, featured: f.checked });
+      await post(`admin/apps/${encodeURIComponent(a.id)}/edit`, { title: t.value, description: d.value, category: c.value, featured: f.checked, iconUrl: ic.value() });
       toast('Saved.', 'success');
       await reload();
     });
-    extra.replaceChildren(h('div', { class: 'edit' }, h('label', { class: 'f' }, 'Name', t), h('label', { class: 'f' }, 'Description', d), h('label', { class: 'f' }, 'Category', c), h('label', { class: 'f', style: 'display:flex;gap:8px;align-items:center' }, f, 'Featured'), save));
+    extra.replaceChildren(h('div', { class: 'edit' }, h('label', { class: 'f' }, 'Name', t), h('label', { class: 'f' }, 'Description', d), h('label', { class: 'f' }, 'Category', c), ic.el, h('label', { class: 'f', style: 'display:flex;gap:8px;align-items:center' }, f, 'Featured'), save));
   };
   const revBtn = h('button', { class: 'btn sm', type: 'button' }, 'Reviews');
   revBtn.onclick = async () => {
@@ -247,6 +288,7 @@ function addForm(body, refresh, done) {
   const desc = h('textarea', { rows: '4', maxlength: '500', placeholder: 'At least 20 characters' });
   const cat = h('select', null, CATS.map((c) => h('option', { value: c }, c)));
   const feat = h('input', { type: 'checkbox' });
+  const ic = iconField('');
   const kindSel = h('select', { onchange: () => ((kind = kindSel.value), sync()) }, h('option', { value: 'repo' }, 'GitHub app (installed into WebOS)'), h('option', { value: 'link' }, 'Web app (opens a website in its own tab)'));
   const repoF = h('label', { class: 'f' }, 'GitHub repository', repo);
   const siteF = h('label', { class: 'f' }, 'Website address', site);
@@ -254,12 +296,12 @@ function addForm(body, refresh, done) {
   sync();
   const go = h('button', { class: 'btn primary', type: 'button' }, 'Publish now');
   go.onclick = () => run(go, async () => {
-    const r = await post('admin/add', { kind, repo: repo.value, url: site.value, title: title.value, description: desc.value, category: cat.value, featured: feat.checked });
+    const r = await post('admin/add', { kind, repo: repo.value, url: site.value, title: title.value, description: desc.value, category: cat.value, featured: feat.checked, iconUrl: ic.value() });
     toast(r.kind === 'link' || r.verified ? 'Published.' : 'Published (could not verify the repository).', 'success');
     await refresh();
     done();
   });
-  body.replaceChildren(h('div', { class: 'card edit' }, h('label', { class: 'f' }, 'Type', kindSel), repoF, siteF, h('label', { class: 'f' }, 'Name', title), h('label', { class: 'f' }, 'Description', desc), h('label', { class: 'f' }, 'Category', cat), h('label', { class: 'f', style: 'display:flex;gap:8px;align-items:center' }, feat, 'Featured'), go));
+  body.replaceChildren(h('div', { class: 'card edit' }, h('label', { class: 'f' }, 'Type', kindSel), repoF, siteF, h('label', { class: 'f' }, 'Name', title), h('label', { class: 'f' }, 'Description', desc), h('label', { class: 'f' }, 'Category', cat), ic.el, h('label', { class: 'f', style: 'display:flex;gap:8px;align-items:center' }, feat, 'Featured'), go));
 }
 
 start();
