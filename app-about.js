@@ -19,7 +19,7 @@ export function buildAbout(host) {
       h(
         'div',
         { class: 'row' },
-        h('div', { class: 'row-text', style: 'display:flex;gap:.8rem;align-items:center' }, ico('user', 20), h('div', null, h('b', null, 'Developer'), h('span', null, OS.author)))
+        h('div', { class: 'row-text', style: 'display:flex;gap:.8rem;align-items:center' }, ico('user', 20), h('div', null, h('b', null, 'Developer'), h('span', null, h('a', { href: OS.authorUrl, target: '_blank', rel: 'noopener noreferrer' }, OS.author))))
       ),
       h(
         'div',

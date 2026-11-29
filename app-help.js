@@ -45,7 +45,7 @@ export function buildHelp(host) {
     section('message', 'Reviewers and messages', [
       list(
         'Get 5 of your requested apps approved in a row, then open your Store account page and choose Request reviewer access.',
-        'Reviewers approve or reject requests from other people. They cannot change or delete anything the admin added or decided.',
+        'Reviewers approve (which publishes the app) or reject requests from other people. Their own apps are always checked by someone else, and they cannot change or delete anything the admin added or decided.',
         ['Registered users can message the admin about a feature or a bug from ', h('b', null, 'About → Send feedback'), '. Replies appear in the Store, under Message the admin.']
       ),
       h('p', null, h('button', { class: 'btn', onclick: () => host.openSystem('store', { view: 'feedback' }) }, ico('message', 16), 'Message the admin')),

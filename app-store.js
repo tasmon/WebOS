@@ -588,7 +588,7 @@ export function buildStore(host, startArg) {
     const box = h('div', { class: 'st-auth' }, h('h3', { class: 'st-h' }, 'App reviewer'));
     const err = errBox();
     if (me.reviewer) {
-      box.append(h('p', { class: 'hint' }, 'You are an app reviewer. You can approve or reject requests from other people. Apps and decisions made by the admin cannot be changed by reviewers.'), h('div', { class: 'row' }, h('button', { class: 'btn primary', onclick: () => nav('review') }, ico('check', 15), 'Open review queue')));
+      box.append(h('p', { class: 'hint' }, 'You are an app reviewer. When you approve a request from another person, the app is published in the Store straight away. You cannot approve your own apps, so the admin or another reviewer will check those. You also cannot change apps or decisions made by the admin.'), h('div', { class: 'row' }, h('button', { class: 'btn primary', onclick: () => nav('review') }, ico('check', 15), 'Open review queue')));
       return box;
     }
     const n = Math.min(me.streak || 0, need);

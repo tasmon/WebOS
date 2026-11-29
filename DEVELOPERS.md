@@ -118,4 +118,4 @@ Apps run on the **same origin** as WebOS, because a static host cannot give ever
 
 ---
 
-Made by **Tasmon Islam** · tasmon@outlook.com · MIT License.
+Made by **[LinkCore XYZ](https://linkcore.xyz)** · info@linkcore.xyz · MIT License.

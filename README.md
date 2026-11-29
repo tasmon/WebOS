@@ -9,7 +9,7 @@ Install websites as apps, open them in windows, add online services as shortcuts
 
 [![Open WebOS](https://img.shields.io/badge/Open-webos.asf.run-4f7cff?style=for-the-badge&logo=googlechrome&logoColor=white)](https://webos.asf.run)
 
-[![Version](https://img.shields.io/badge/version-1.3.2-4f7cff?style=flat-square)](https://github.com/tasmon/WebOS)
+[![Version](https://img.shields.io/badge/version-1.3.3-4f7cff?style=flat-square)](https://github.com/tasmon/WebOS)
 [![License: MIT](https://img.shields.io/badge/license-MIT-64748b?style=flat-square)](LICENSE)
 [![Installable PWA](https://img.shields.io/badge/installable-PWA-8b5cf6?style=flat-square)](#-install-webos-itself)
 [![Works offline](https://img.shields.io/badge/works-offline-22c55e?style=flat-square)](#-works-offline)
@@ -130,7 +130,7 @@ Open **Store** on the desktop to find apps made by other people. Nothing appears
 - **Ratings, downloads and comments** help you choose. A free WebOS account lets you rate and comment.
 - **Add in one tap.** GitHub apps are saved on your device. Web apps are added as desktop shortcuts.
 - **Ask for an app.** Create an account and press **Request an app**. Send a public GitHub repository, or a website address for an online app. A repository with no `index.html`, because it runs on GitHub Pages, Vercel or similar, is listed as a web app. The admin reviews every request.
-- **Become a reviewer.** Get 5 of your requested apps approved in a row and you can ask to become an app reviewer. Reviewers help check new requests. They cannot change or delete anything the admin added or decided.
+- **Become a reviewer.** Get 5 of your requested apps approved in a row and you can ask to become an app reviewer. Reviewers approve (which publishes the app) or reject requests from other people; their own apps are always checked by someone else. They cannot change or delete anything the admin added or decided.
 - **Message the admin.** Signed-in users can ask for a feature or report a bug from **About → Send feedback**, and read the reply in the Store.
 - **Forgot your password?** Answer your security questions to set a new one.
 
@@ -242,13 +242,13 @@ Want your app to look right inside WebOS, or listed in the Store? Read **[DEVELO
 
 ## 🤝 Feedback and contributions
 
-Found a bug or have an idea? Open an [issue](https://github.com/tasmon/WebOS/issues), message the admin from **About → Send feedback** in WebOS, or email [tasmon@outlook.com](mailto:tasmon@outlook.com). Pull requests are welcome.
+Found a bug or have an idea? Open an [issue](https://github.com/tasmon/WebOS/issues), message the admin from **About → Send feedback** in WebOS, or email [info@linkcore.xyz](mailto:info@linkcore.xyz). Pull requests are welcome.
 
 ---
 
 <div align="center">
 
-Made by **Tasmon Islam** · [tasmon@outlook.com](mailto:tasmon@outlook.com)
+Made by **[LinkCore XYZ](https://linkcore.xyz)** · [info@linkcore.xyz](mailto:info@linkcore.xyz)
 Released under the [MIT License](LICENSE)
 JSZip is © Stuart Knightley (MIT). pdf.js is © Mozilla and contributors ([Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0)).
 

@@ -5,7 +5,7 @@
  */
 'use strict';
 
-const VERSION = '1.3.2';
+const VERSION = '1.3.3';
 const SHELL_CACHE = 'webos-shell-' + VERSION;
 // Keep in sync with the files in the repository.
 const SHELL = [
