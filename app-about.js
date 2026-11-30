@@ -6,6 +6,13 @@ import { OS } from './config.js';
 export function buildAbout(host) {
   const row = (iconName, title, sub) =>
     h('div', { class: 'row' }, h('div', { class: 'row-text', style: 'display:flex;gap:.8rem;align-items:center' }, ico(iconName, 20), h('div', null, h('b', null, title), h('span', null, sub))));
+  const linkRow = (iconName, title, sub, href, label) =>
+    h(
+      'div',
+      { class: 'row' },
+      h('div', { class: 'row-text', style: 'display:flex;gap:.8rem;align-items:center' }, ico(iconName, 20), h('div', null, h('b', null, title), h('span', null, sub))),
+      h('a', { class: 'btn small', href, target: '_blank', rel: 'noopener noreferrer' }, ico('external', 14), label)
+    );
   return h(
     'div',
     { class: 'about' },
@@ -32,6 +39,8 @@ export function buildAbout(host) {
         )
       ),
       row('globe', 'Website', OS.domain),
+      linkRow('file', 'Readme', 'What WebOS is, its built-in apps and the Store.', OS.repo + '#readme', 'Read'),
+      linkRow('package', 'Developer guide', 'How to build apps that run inside WebOS.', OS.repo + '/blob/main/DEVELOPERS.md', 'Open'),
       h(
         'div',
         { class: 'row' },
