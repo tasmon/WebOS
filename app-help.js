@@ -42,6 +42,20 @@ export function buildHelp(host) {
       ),
       h('p', null, h('button', { class: 'btn', onclick: () => host.openSystem('store') }, ico('store', 16), 'Open Store')),
     ]),
+    section('grid', 'Widgets', [
+      list(
+        ['Right-click the desktop and choose ', h('b', null, 'Add widget…'), ' (or use Settings → Desktop).'],
+        'Pick a clock, calendar, sticky note, to-do list, weather, device info or quick launch. Drag a widget by its title to move it; the × removes it.',
+        'Widgets keep their place and what you typed. On a phone, touch and drag the title.'
+      ),
+    ]),
+    section('package', 'Library and updates', [
+      list(
+        [h('b', null, 'Store → My library'), ' lists every app you have installed.'],
+        [h('b', null, 'Check for updates'), ' looks for newer versions of apps installed from GitHub. ', h('b', null, 'Update all'), ' installs them and keeps each app’s saved data.'],
+        'Website shortcuts are always current. ZIP and folder apps are updated by installing the new file over the old one.'
+      ),
+    ]),
     section('message', 'Reviewers and messages', [
       list(
         'Get 5 of your requested apps approved in a row, then open your Store account page and choose Request reviewer access.',

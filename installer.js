@@ -141,6 +141,23 @@ async function listGitHub(gh) {
   throw lastErr || new InstallError("Couldn't read that repository. Check the address and that it is public.");
 }
 
+/** The newest commit of a repository (used to tell whether an installed GitHub app has an update). */
+export async function latestRev(spec) {
+  const gh = typeof spec === 'string' ? parseGitHubUrl(spec) : spec;
+  if (!gh) return '';
+  const j = await ghJson(`https://api.github.com/repos/${gh.owner}/${gh.repo}/commits/${encPath(gh.ref || 'HEAD')}`);
+  return String(j.sha || '');
+}
+
+/** Re-downloads an app installed from GitHub and replaces it, keeping its saved data and Store link. */
+export async function updateFromGitHub(app, onProgress) {
+  const gh = parseGitHubUrl(app.sourceUrl || '');
+  if (!gh) throw new InstallError('This app was not installed from GitHub, so it cannot update itself.');
+  const files = await readGitHub(gh, (p) => onProgress?.(p * 0.9));
+  const info = await inspect(files, { subdir: gh.subdir, fallbackName: gh.repo });
+  return install(info, { name: app.name, source: 'github', sourceUrl: app.sourceUrl, replaceId: app.id, onProgress: (p) => onProgress?.(0.9 + p * 0.1) });
+}
+
 export async function readGitHub(gh, onProgress) {
   const { ref, items } = await listGitHub(gh);
   let files = items.filter((i) => i.full && !SKIP.test(i.full)).map((i) => ({ ...i, path: i.full }));
@@ -351,6 +368,12 @@ async function makeIconBlob(info) {
  */
 export async function install(info, { name, source = 'zip', sourceUrl = '', replaceId = null, onProgress } = {}) {
   const old = replaceId ? await getApp(replaceId) : null;
+  let rev = '';
+  if (source === 'github') {
+    try {
+      rev = await latestRev(sourceUrl);
+    } catch {}
+  }
   const id = replaceId || (await uniqueId(name || info.meta.name));
   const files = [];
   let i = 0;
@@ -381,6 +404,8 @@ export async function install(info, { name, source = 'zip', sourceUrl = '', repl
     lastOpened: old?.lastOpened || 0,
     openCount: old?.openCount || 0,
     pinned: old?.pinned || false,
+    rev,
+    ...(old?.storeId ? { storeId: old.storeId } : {}),
   };
   await saveAppWithFiles(app, files);
   return app;

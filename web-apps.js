@@ -2,6 +2,7 @@
 import { resizeImage } from './icon-pick.js';
 import { h, ico, modal, toast } from './ui.js';
 import { getApp, putApp } from './db.js';
+import { api } from './store-api.js';
 
 /* Many popular sites tell the browser "never show me inside another page". WebOS cannot override that, so for
  * these we default to opening them in their own browser window, which still feels like an app on a computer. */
@@ -22,6 +23,22 @@ export const blocksFraming = (url) => {
   const host = hostOf(url);
   return NO_FRAME.some((d) => host === d || host.endsWith('.' + d));
 };
+
+const frameCache = new Map();
+/** Can this site be shown inside a WebOS window? Known sites are answered at once; for others the server reads the site's own rules. */
+export async function canFrame(url) {
+  if (blocksFraming(url)) return false;
+  const host = hostOf(url);
+  if (!host) return true;
+  if (frameCache.has(host)) return frameCache.get(host);
+  try {
+    const r = await api('GET', 'site/check?url=' + encodeURIComponent(url));
+    frameCache.set(host, r.framable !== false);
+    return r.framable !== false;
+  } catch {
+    return true; // cannot tell (offline, no server): try it and let the hint bar help
+  }
+}
 
 /** Turns what a person typed into a safe http(s) address, or null. Plain http is upgraded to https. */
 export function normalizeUrl(input) {
@@ -85,8 +102,12 @@ export function framedSite(url, { onExternal, title = 'Website' } = {}) {
 
 /** Opens a site in its own small browser window (a real window on a computer, a new tab on a phone). */
 export function openPopup(url, w = 1100, hgt = 760) {
-  const win = window.open(url, '_blank', `popup=yes,width=${w},height=${hgt},noopener,noreferrer`);
-  if (!win) toast('Your browser blocked the new window. Allow pop-ups for this site and try again.', { kind: 'error' });
+  // Not "noopener": that makes window.open always return null, which looked like a blocked pop-up even when it opened.
+  const win = window.open(url, '_blank', `popup=yes,width=${w},height=${hgt}`);
+  if (!win) return toast('Your browser blocked the new window. Allow pop-ups for this site and try again.', { kind: 'error' });
+  try {
+    win.opener = null;
+  } catch {}
 }
 
 // "popup" is what most people want: the site runs in its own browser tab or window, exactly as the website intends.
@@ -182,6 +203,16 @@ export function openShortcutDialog(opts = {}) {
     const blocked = !!u && blocksFraming(u);
     hint.hidden = !blocked;
     mode.disabled = false;
+    if (u && !blocked) {
+      const asked = u;
+      canFrame(u).then((ok) => {
+        if (ok || normalizeUrl(url.value) !== asked) return;
+        hint.hidden = false;
+        hint.replaceChildren(ico('info', 16), h('span', null, `${hostOf(u)} does not allow being shown inside other pages, so it needs its own browser tab.`));
+        mode.value = 'popup';
+        mode.disabled = true;
+      });
+    }
     if (blocked) {
       hint.replaceChildren(ico('info', 16), h('span', null, `${hostOf(u)} does not allow being shown inside other pages, so it needs its own browser tab.`));
       mode.value = 'popup';

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>WebOS</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  html,body{height:100%;margin:0;background:#10131a;color:#e8ecf6;font:16px system-ui,-apple-system,"Segoe UI",sans-serif}
+  main{height:100%;display:grid;place-content:center;text-align:center;gap:14px;padding:24px}
+  h1{margin:0;font-weight:600;font-size:1.5rem} p{margin:0;color:#9aa4bd;max-width:34rem}
+  button{margin-top:6px;background:#4f7cff;color:#fff;border:0;border-radius:10px;padding:.7rem 1.3rem;font:inherit;cursor:pointer}
+  button:hover{filter:brightness(1.1)}
+</style></head>
+<body><main>
+  <h1>WebOS can’t be reached</h1>
+  <p>Check your internet connection. Once WebOS has loaded one time, it opens even without a connection.</p>
+  <button id="retry">Try again</button>
+</main>
+<script>
+  const target = new URLSearchParams(location.search).get('url') || 'https://webos.asf.run/';
+  document.getElementById('retry').onclick = () => (location.href = target);
+  addEventListener('online', () => (location.href = target));
+</script></body></html>

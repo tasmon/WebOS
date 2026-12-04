@@ -13,6 +13,8 @@
  * Deploy as api/index.js together with the vercel.json rewrite that sends every /api/* request here.
  */
 const crypto = require('crypto');
+const https = require('https');
+const dns = require('dns').promises;
 
 /* ================================================================= config */
 // Vercel lets you choose a prefix when connecting a database (for example STORAGE_KV_REST_API_URL), so accept any prefix.
@@ -501,6 +503,62 @@ const route = (method, path, fn) => ROUTES.push({ method, parts: path.split('/')
 
 /* ---- health ---- */
 route('GET', 'health', async () => ({ ok: true, db: !!(cfg().url && cfg().token), adminPassword: !!cfg().adminPassword, githubToken: !!cfg().github }));
+/* ---- can a website be shown inside another page? Reads the site's own X-Frame-Options / frame-ancestors rules. ---- */
+const frameCache = new Map();
+const privateIp = (ip) => /^(10\.|127\.|0\.|169\.254\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.)/.test(ip) || /^(::1?$|fc|fd|fe80)/i.test(ip);
+function peekHeaders(urlStr, hops = 0) {
+  return new Promise(async (resolve, reject) => {
+    try {
+      const u = new URL(urlStr);
+      const addr = await dns.lookup(u.hostname);
+      if (privateIp(addr.address)) return reject(new Error('private'));
+      const rq = https.request({ host: addr.address, servername: u.hostname, path: u.pathname + u.search, method: 'GET', headers: { Host: u.hostname, 'User-Agent': 'Mozilla/5.0 (compatible; WebOS-check)', Accept: 'text/html' }, timeout: 4500 }, (r) => {
+        r.destroy();
+        if (r.statusCode >= 300 && r.statusCode < 400 && r.headers.location && hops < 3) {
+          let next;
+          try { next = new URL(r.headers.location, u); } catch (e) { return reject(e); }
+          if (next.protocol !== 'https:') return reject(new Error('http'));
+          return peekHeaders(next.href, hops + 1).then(resolve, reject);
+        }
+        resolve(r.headers);
+      });
+      rq.on('timeout', () => rq.destroy(new Error('timeout')));
+      rq.on('error', reject);
+      rq.end();
+    } catch (e) {
+      reject(e);
+    }
+  });
+}
+function framingVerdict(h, embedderHost) {
+  const xfo = String(h['x-frame-options'] || '').toLowerCase();
+  if (/deny|sameorigin/.test(xfo)) return false;
+  const csp = String(h['content-security-policy'] || '');
+  const m = /(?:^|[;,]\s*)frame-ancestors\s+([^;,]*)/i.exec(csp);
+  if (m) {
+    const v = m[1].toLowerCase().split(/\s+/).filter(Boolean);
+    if (v.includes('*') || v.includes('https:')) return true;
+    if (v.some((x) => x === embedderHost || x === '*.' + embedderHost.split('.').slice(1).join('.') || x === 'https://' + embedderHost)) return true;
+    return false;
+  }
+  return true;
+}
+route('GET', 'site/check', async (req, res, b, ctx) => {
+  await limit('chk', ctx.ipHash, 120, 3600, 'Too many checks. Please try again later.');
+  const u = cleanUrl(ctx.url.searchParams.get('url') || '');
+  const host = new URL(u).hostname;
+  const hit = frameCache.get(host);
+  if (hit && hit.t > Date.now() - 6 * 3600 * 1000) return { ok: true, framable: hit.v, cached: true };
+  let framable = true;
+  try {
+    framable = framingVerdict(await peekHeaders(u), String(req.headers.host || '').split(':')[0]);
+  } catch (e) {
+    return { ok: true, framable: true, unknown: true };
+  }
+  if (frameCache.size > 500) frameCache.clear();
+  frameCache.set(host, { v: framable, t: Date.now() });
+  return { ok: true, framable };
+});
 route('GET', 'store/meta', async () => ({ categories: CATEGORIES, questions: QUESTIONS, reviewStreak: REVIEW_STREAK }));
 
 /* ---- accounts ---- */
@@ -1161,3 +1219,4 @@ module.exports = async function handler(req, res) {
     send(res, 500, { error: 'Something went wrong on the server. Please try again.' });
   }
 };
+module.exports.__test = { framingVerdict, privateIp };

@@ -789,3 +789,70 @@ a.btn.primary { color: var(--accent-fg); }
 /* icon pickers (web shortcut dialog, Store request form) */
 .wa-icon-prev, .st-icon-prev { width: 44px; height: 44px; border-radius: 11px; background: var(--panel-2, rgba(128,128,128,.15)); border: 1px solid var(--line, rgba(128,128,128,.3)); display: grid; place-items: center; overflow: hidden; flex: none; font-size: 12px; opacity: .95; }
 .wa-icon-prev img, .st-icon-prev img { width: 100%; height: 100%; object-fit: contain; }
+
+/* store library */
+.lib-bar { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; margin-bottom: .8rem; }
+.lib-bar .grow { flex: 1; min-width: 180px; }
+.lib-bar .st-h { margin: 0; }
+.lib-list { display: flex; flex-direction: column; gap: .4rem; }
+.lib-row { display: flex; align-items: center; gap: .8rem; padding: .6rem .7rem; background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--r); --tile: 40px; }
+.lib-t { flex: 1; min-width: 0; }
+.lib-t b { display: block; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lib-t span { display: block; color: var(--muted); font-size: .78rem; }
+.lib-t .lib-v { display: inline; color: var(--muted); font-weight: 400; font-size: .76rem; }
+.lib-t .lib-warn { color: var(--accent); font-weight: 600; }
+.lib-t .lib-err { color: #d64545; }
+.st-dot { min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--accent); color: var(--accent-fg); font-size: .7rem; font-weight: 700; display: inline-grid; place-items: center; }
+
+/* desktop widgets */
+#widgets { position: fixed; left: 0; right: 0; top: 0; bottom: calc(var(--tb-h) + 20px); z-index: 10; pointer-events: none; overflow: hidden; }
+#widgets[hidden] { display: none; }
+.widget { position: absolute; left: 0; top: 0; pointer-events: auto; border-radius: 18px; background: color-mix(in srgb, var(--surface) 78%, transparent); border: 1px solid var(--border); box-shadow: 0 10px 30px rgba(0, 0, 0, .22); backdrop-filter: blur(18px) saturate(1.4); -webkit-backdrop-filter: blur(18px) saturate(1.4); color: var(--text); font-size: .85rem; overflow: hidden; touch-action: none; }
+.widget.moving { box-shadow: 0 18px 44px rgba(0, 0, 0, .35); opacity: .95; }
+.wg-head { display: flex; align-items: center; gap: .4rem; padding: .45rem .5rem .1rem .75rem; color: var(--muted); font-size: .72rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; cursor: grab; user-select: none; touch-action: none; }
+.wg-head > span:not(.ico) { flex: 1; }
+.moving .wg-head { cursor: grabbing; }
+.wg-btn { background: none; border: 0; color: var(--muted); width: 24px; height: 24px; border-radius: 8px; display: inline-grid; place-items: center; padding: 0; cursor: pointer; }
+.wg-btn:hover { background: var(--hover); color: var(--text); }
+.wg-head .wg-btn { opacity: 0; transition: opacity .15s; }
+.widget:hover .wg-head .wg-btn, .widget:focus-within .wg-head .wg-btn { opacity: 1; }
+@media (hover: none) { .wg-head .wg-btn { opacity: .8; } }
+.wg-body { padding: .3rem .8rem .8rem; height: calc(100% - 30px); overflow: hidden; }
+.wg-center { display: flex; flex-direction: column; align-items: center; gap: .4rem; }
+.wg-clock { width: 128px; height: 128px; }
+.wg-face { fill: color-mix(in srgb, var(--surface-2) 70%, transparent); stroke: var(--border); stroke-width: 1; }
+.wg-tick { stroke: var(--muted); stroke-width: 1.4; stroke-linecap: round; }
+.wg-hand { stroke: var(--text); stroke-linecap: round; }
+.wg-sec { stroke: var(--accent); }
+.wg-pin { fill: var(--accent); }
+.wg-date { color: var(--muted); font-size: .8rem; }
+.wg-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: .35rem; }
+.wg-cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; text-align: center; font-variant-numeric: tabular-nums; }
+.wg-cal i { font-style: normal; color: var(--muted); font-size: .7rem; padding: 2px 0; }
+.wg-cal span { padding: 4px 0; border-radius: 50%; font-size: .78rem; }
+.wg-cal .today { background: var(--accent); color: var(--accent-fg); font-weight: 700; }
+.wg-notes { width: 100%; height: 150px; resize: none; background: transparent; border: 0; outline: 0; color: var(--text); font: inherit; line-height: 1.45; padding: 0; }
+.wg-input { width: 100%; background: var(--surface-2); border: 1px solid var(--border); border-radius: 9px; padding: .4rem .55rem; color: var(--text); font: inherit; }
+.wg-todo { margin-top: .5rem; max-height: 170px; overflow: auto; }
+.wg-task { display: flex; align-items: center; gap: .45rem; padding: .25rem 0; }
+.wg-task span { flex: 1; overflow-wrap: anywhere; }
+.wg-task.done span { text-decoration: line-through; color: var(--muted); }
+.wg-kv { display: flex; justify-content: space-between; gap: .6rem; padding: .22rem 0; }
+.wg-kv span { color: var(--muted); }
+.wg-bar { height: 6px; border-radius: 3px; background: var(--surface-2); overflow: hidden; margin: .2rem 0 .3rem; }
+.wg-bar i { display: block; height: 100%; background: var(--accent); width: 0; }
+.wg-weather { display: flex; flex-direction: column; gap: .25rem; }
+.wg-wcity { display: flex; justify-content: space-between; align-items: center; font-weight: 600; }
+.wg-wtemp { font-size: 2.6rem; font-weight: 300; line-height: 1.05; }
+.wg-msg { color: var(--muted); font-size: .8rem; }
+.wg-link { background: none; border: 0; color: var(--accent); font: inherit; font-size: .78rem; cursor: pointer; padding: 0; text-align: left; }
+.wg-launch { display: grid; grid-template-columns: repeat(3, 1fr); gap: .4rem; }
+.wg-app { display: flex; flex-direction: column; align-items: center; gap: .3rem; background: none; border: 0; color: var(--text); font: inherit; font-size: .72rem; padding: .35rem .1rem; border-radius: 10px; cursor: pointer; min-width: 0; }
+.wg-app:hover { background: var(--hover); }
+.wg-app span:last-child { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wg-app-t { --tile: 40px; display: inline-grid; place-items: center; }
+.wg-pick { display: grid; gap: .4rem; }
+.wg-pick-item { display: flex; align-items: center; gap: .8rem; text-align: left; background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: .6rem .75rem; color: var(--text); font: inherit; cursor: pointer; }
+.wg-pick-item:hover { border-color: var(--accent); }
+.wg-pick-item small { display: block; color: var(--muted); }
+.wg-pick-ico { width: 40px; height: 40px; border-radius: 11px; display: grid; place-items: center; background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent); flex: none; }

@@ -1,0 +1,73 @@
+{
+  "name": "webos-desktop",
+  "productName": "WebOS",
+  "version": "1.4.0",
+  "description": "WebOS for Windows and Linux: opens WebOS full screen in its own window.",
+  "author": "LinkCore XYZ <info@linkcore.xyz>",
+  "homepage": "https://linkcore.xyz",
+  "license": "MIT",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --publish never"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "xyz.linkcore.webos",
+    "productName": "WebOS",
+    "copyright": "LinkCore XYZ",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "offline.html",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png",
+      "artifactName": "WebOS-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "WebOS"
+    },
+    "portable": {
+      "artifactName": "WebOS-Portable-${version}.${ext}"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "icon": "build/icon.png",
+      "category": "Utility",
+      "maintainer": "LinkCore XYZ <info@linkcore.xyz>",
+      "artifactName": "WebOS-${version}.${ext}",
+      "synopsis": "A tiny operating system that lives in your browser"
+    },
+    "publish": null
+  }
+}

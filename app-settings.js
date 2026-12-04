@@ -128,7 +128,11 @@ export function buildSettings(host, startSection = 'appearance') {
       ),
       row('Icon positions', 'Drag an icon to move it. On a phone, touch and drag.', h('button', { class: 'btn small', onclick: () => { settings.set('iconPos', {}); toast('Icons arranged.', { kind: 'success' }); } }, 'Auto arrange'))
     ),
-    ...group('Widgets', toggle('desktopClock', 'Big clock on the desktop')),
+    ...group('Widgets',
+      toggle('desktopClock', 'Big clock on the desktop'),
+      toggle('showWidgets', 'Show desktop widgets'),
+      row('Add or remove widgets', 'Clock, calendar, notes, to-do list, weather and more. Drag a widget by its title to move it.', h('div', { class: 'row', style: 'gap:8px' }, h('button', { class: 'btn small primary', onclick: () => host.addWidget() }, 'Add widget…'), h('button', { class: 'btn small', onclick: () => { settings.set('widgets', []); toast('All widgets removed.', { kind: 'success' }); } }, 'Remove all')))
+    ),
   ];
 
   /* --------------------------------------------------------------- windows */
@@ -137,7 +141,8 @@ export function buildSettings(host, startSection = 'appearance') {
     h('p', { class: 'lead' }, 'How apps open and behave.'),
     ...group('Opening apps',
       row('Open apps in', 'Choose between a WebOS window or a full browser tab.', seg('appOpenMode', [{ value: 'window', label: 'Window' }, { value: 'tab', label: 'New tab' }])),
-      toggle('openMaximized', 'Open windows maximised')
+      toggle('openMaximized', 'Open windows maximised'),
+      toggle('fullscreenStart', 'Start in full screen (on your first tap or key press)')
     ),
     ...group('Behaviour',
       toggle('snapAssist', 'Snap assist', 'Drag a window to the screen edge to fill half or all of the screen.'),

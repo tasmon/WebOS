@@ -1,7 +1,7 @@
 // WebOS — global constants. Edit here to rebrand.
 export const OS = {
   name: 'WebOS',
-  version: '1.3.4',
+  version: '1.4.0',
   tagline: 'A tiny operating system that lives in your browser.',
   author: 'LinkCore XYZ',
   authorUrl: 'https://linkcore.xyz',

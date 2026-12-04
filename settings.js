@@ -20,6 +20,8 @@ export const DEFAULTS = {
   sortApps: 'name', // name | newest | oldest
   openWith: 'double', // double | single
   desktopClock: true,
+  showWidgets: true,
+  widgets: [], // desktop widgets: [{ id, type, x, y, data }]
   hiddenIcons: [], // desktop icon keys the user hid
   iconPos: {}, // desktop icon key -> [column, row]
   bookmarks: [], // Browser bookmarks: [{ title, url }]
@@ -45,6 +47,7 @@ export const DEFAULTS = {
   pinHash: '',
   pinSalt: '',
   notifications: true,
+  fullscreenStart: false, // enter full screen on the first tap or key press
   firstRun: true,
 };
 

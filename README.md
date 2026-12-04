@@ -9,7 +9,7 @@ Install websites as apps, open them in windows, add online services as shortcuts
 
 [![Open WebOS](https://img.shields.io/badge/Open-webos.asf.run-4f7cff?style=for-the-badge&logo=googlechrome&logoColor=white)](https://webos.asf.run)
 
-[![Version](https://img.shields.io/badge/version-1.3.4-4f7cff?style=flat-square)](https://github.com/tasmon/WebOS)
+[![Version](https://img.shields.io/badge/version-1.4.0-4f7cff?style=flat-square)](https://github.com/tasmon/WebOS)
 [![License: MIT](https://img.shields.io/badge/license-MIT-64748b?style=flat-square)](LICENSE)
 [![Installable PWA](https://img.shields.io/badge/installable-PWA-8b5cf6?style=flat-square)](#-install-webos-itself)
 [![Works offline](https://img.shields.io/badge/works-offline-22c55e?style=flat-square)](#-works-offline)
@@ -142,6 +142,24 @@ Your installed apps never leave your device. An account is only used by the Stor
 
 Everything you install is stored in your browser, on your device. Once an app is installed, it opens without internet. Apps that load data from online services, and web shortcuts, still need a connection for that part.
 
+## 🧩 Desktop widgets
+
+Right-click the desktop → **Add widget…** (or Settings → Desktop). Widgets are small live panels you drag anywhere: **Clock**, **Calendar**, **Sticky note**, **To-do list**, **Weather** (any city), **This device** (battery, connection, storage) and **Quick launch**. They remember their place and their content.
+
+---
+
+## 📚 Library and updates
+
+Open the Store and press **My library** to see every installed app. **Check for updates** compares GitHub apps with their newest version, and **Update all** brings them up to date in one go, keeping each app's saved data. Websites are always current; ZIP and folder apps are updated by installing the new file.
+
+---
+
+## 🖥️ Desktop app for Windows and Linux
+
+WebOS also comes as a small desktop app that opens WebOS **full screen** in its own window (press F11 to leave or enter full screen). Installers (`.exe` for Windows, `.AppImage` and `.deb` for Linux) are built from the [`desktop/`](desktop) folder and published on the Releases page.
+
+---
+
 ## 📲 Install WebOS itself
 
 WebOS can be installed like a normal app, so it opens in its own window and works offline.
@@ -212,6 +230,9 @@ https://webos.asf.run/#install=https://example.com/app.zip
 | `installer.js`, `install-ui.js` | ZIP, folder and GitHub reading, app detection and install dialog |
 | `app-*.js` | Built-in apps: Store, App Manager, Settings, Help, About, Browser, Media Player, PDF Reader, Tetris |
 | `web-apps.js` | Web shortcuts |
+| `widgets.js` | Desktop widgets |
+| `library.js` | Update checks for installed apps |
+| `desktop/` | Windows and Linux desktop app (Electron) |
 | `store-api.js`, `api/` | Browser side and server side of the Store |
 | `admin.html`, `admin.js`, `admin.css` | Admin dashboard for the Store |
 | `db.js`, `settings.js`, `wallpaper.js`, `tile.js`, `ui.js`, `icons.js`, `pwa.js`, `config.js` | Support modules |

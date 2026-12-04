@@ -18,8 +18,9 @@ import { buildBrowser } from './app-browser.js';
 import { buildMedia } from './app-media.js';
 import { buildPdf } from './app-pdf.js';
 import { buildTetris } from './app-tetris.js';
-import { openShortcutDialog, framedSite, openPopup, newLinkRecord } from './web-apps.js';
+import { openShortcutDialog, framedSite, openPopup, newLinkRecord, canFrame } from './web-apps.js';
 import { post as apiPost } from './store-api.js';
+import { initWidgets, chooseWidget } from './widgets.js';
 import { canInstall, promptInstall, onInstallChange } from './pwa.js';
 
 /* ================================================================= state */
@@ -52,6 +53,9 @@ const findApp = (id) => apps.find((a) => a.id === id);
 /* ================================================================= host */
 const host = {
   apps: () => apps,
+  notify: (title, body, app) => record(title, body, app),
+  tileFor: (a) => appTile(a),
+  addWidget: () => chooseWidget(host),
   deskItems: () => allDeskEntries().map((e) => ({ key: e.key, name: e.name, system: !!e.system })),
   onAppsChange: (fn) => (appSubs.add(fn), () => appSubs.delete(fn)),
   openApp,
@@ -231,7 +235,7 @@ async function ensureIcons() {
 /* ============================================================== launching */
 const sysIconFn = (id) => () => systemTile(SYS[id].icon, SYS[id].color);
 
-function openLinkApp(app, opts) {
+async function openLinkApp(app, opts) {
   app.lastOpened = Date.now();
   app.openCount = (app.openCount || 0) + 1;
   db.putApp(app).catch(() => {});
@@ -239,6 +243,10 @@ function openLinkApp(app, opts) {
   if (opts.tab || settings.get('appOpenMode') === 'tab') mode = 'tab';
   if (mode === 'tab') return void window.open(app.url, '_blank', 'noopener,noreferrer');
   if (mode === 'popup') return openPopup(app.url, app.width || 1100, app.height || 760);
+  if (!(await canFrame(app.url))) {
+    toast(`${app.name} cannot be shown inside a WebOS window, so it opened in its own window.`);
+    return openPopup(app.url, app.width || 1100, app.height || 760);
+  }
   const view = framedSite(app.url, { title: app.name, onExternal: () => openPopup(app.url, app.width || 1100, app.height || 760) });
   wm.create({
     key: 'app:' + app.id,
@@ -579,6 +587,7 @@ document.addEventListener('contextmenu', (e) => {
   showMenu(e.clientX, e.clientY, [
     { label: 'Open Store', icon: 'store', onClick: () => openSystem('store') },
     { label: 'Add web shortcut…', icon: 'shortcut', onClick: () => host.addShortcut() },
+    { label: 'Add widget…', icon: 'grid', onClick: () => chooseWidget(host) },
     { label: 'Install app…', icon: 'plus', onClick: () => host.install() },
     { label: 'Refresh', icon: 'refresh', onClick: () => reloadApps() },
     { label: 'Auto arrange icons', icon: 'grid', onClick: () => settings.set('iconPos', {}) },
@@ -590,6 +599,29 @@ document.addEventListener('contextmenu', (e) => {
     { label: 'About WebOS', icon: 'info', onClick: () => openSystem('about') },
   ]);
 });
+
+/* ========================================================== full screen */
+function toggleFullscreen() {
+  if (window.webosDesktop?.toggleFullscreen) return void window.webosDesktop.toggleFullscreen();
+  if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {});
+  else document.documentElement.requestFullscreen?.().catch(() => toast('Your browser did not allow full screen here.'));
+}
+addEventListener('keydown', (e) => {
+  if (e.key === 'F11' && document.documentElement.requestFullscreen) {
+    e.preventDefault();
+    toggleFullscreen();
+  }
+});
+// "Start in full screen": browsers only allow it after a tap or key press, so it happens on the first one.
+if (settings.get('fullscreenStart') && !window.webosDesktop) {
+  const once = () => {
+    removeEventListener('pointerdown', once, true);
+    removeEventListener('keydown', once, true);
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
+  };
+  addEventListener('pointerdown', once, true);
+  addEventListener('keydown', once, true);
+}
 
 /* ================================================================ clock */
 const fmtTime = (d, secs) => new Intl.DateTimeFormat(undefined, { hour: 'numeric', minute: '2-digit', second: secs ? '2-digit' : undefined, hour12: !settings.get('clock24') }).format(d);
@@ -630,7 +662,8 @@ function buildTaskbar() {
   installBtn = h('button', { class: 'tb-btn', title: 'Install WebOS on this device', 'aria-label': 'Install WebOS', hidden: true, onclick: () => promptInstall() }, ico('download', 18));
   const clock = h('button', { class: 'tb-btn tb-clock', title: 'Calendar', onclick: () => togglePanel('cal') }, time, date);
   const showDesk = h('button', { class: 'tb-btn tb-hide-m', title: 'Show desktop (Alt+D)', 'aria-label': 'Show desktop', onclick: () => wm.minimizeAll() }, ico('monitor', 18));
-  trayEl = h('div', { id: 'tb-tray' }, installBtn, netBtn, bell, clock, showDesk);
+  const fsBtn = h('button', { class: 'tb-btn tb-hide-m', title: 'Full screen (F11)', 'aria-label': 'Toggle full screen', onclick: () => toggleFullscreen() }, ico('fullscreen', 18));
+  trayEl = h('div', { id: 'tb-tray' }, installBtn, netBtn, fsBtn, bell, clock, showDesk);
   tb.replaceChildren(startBtn, itemsEl, trayEl);
   const syncNet = () => {
     netBtn.replaceChildren(ico(navigator.onLine ? 'wifi' : 'wifioff', 18));
@@ -965,6 +998,7 @@ async function boot() {
   }
   drawDesktop();
   drawTaskbar();
+  initWidgets(host);
   initSW().then(ensureIcons);
   settings.subscribe((keys) => {
     if (keys.some((k) => ['showSystemIcons', 'sortApps', 'hiddenIcons', '*'].includes(k))) drawDesktop();

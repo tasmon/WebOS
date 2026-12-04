@@ -2,7 +2,7 @@
 import { h, ico, toast, showMenu } from './ui.js';
 import { settings } from './settings.js';
 import { tileColor } from './tile.js';
-import { normalizeUrl, blocksFraming, hostOf, framedSite, openPopup, faviconOf } from './web-apps.js';
+import { normalizeUrl, canFrame, hostOf, framedSite, openPopup, faviconOf } from './web-apps.js';
 
 const ENGINES = {
   duckduckgo: { name: 'DuckDuckGo', url: 'https://duckduckgo.com/?q=%s' },
@@ -100,15 +100,22 @@ export function buildBrowser(host, startUrl) {
     star.classList.toggle('on', !!u && isMarked(u));
   }
 
+  let showToken = 0;
   function show(url) {
+    const my = ++showToken;
     address.value = url;
     current = { url, view: null };
     if (!url) stage.replaceChildren(startPage());
-    else if (blocksFraming(url)) stage.replaceChildren(blockedCard(url));
     else {
-      const v = framedSite(url, { onExternal: () => openPopup(url), title: hostOf(url) });
-      current.view = v;
-      stage.replaceChildren(v.el);
+      stage.replaceChildren(h('div', { class: 'br-card' }, h('p', { class: 'hint' }, 'Opening ' + hostOf(url) + '…')));
+      canFrame(url).then((ok) => {
+        if (my !== showToken || destroyed) return;
+        if (!ok) return stage.replaceChildren(blockedCard(url));
+        const v = framedSite(url, { onExternal: () => openPopup(url), title: hostOf(url) });
+        current.view = v;
+        stage.replaceChildren(v.el);
+        syncBar();
+      });
     }
     syncBar();
   }

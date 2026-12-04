@@ -2,7 +2,11 @@
 import { iconDataUrl } from './icon-pick.js';
 import { h, ico, toast, confirmBox, promptBox } from './ui.js';
 import { OS } from './config.js';
-import { tileColor } from './tile.js';
+import { tileColor, appTile } from './tile.js';
+import { checkUpdates, updateApp, updateKind } from './library.js';
+
+// What the last update check found (kept while WebOS is open so the Library opens instantly).
+const lib = { states: new Map(), checkedAt: 0 };
 import { get, post, del, ApiError } from './store-api.js';
 
 const SAFE_IMG = /^https:\/\/(raw\.githubusercontent\.com|avatars\.githubusercontent\.com|github\.com)\//;
@@ -149,8 +153,8 @@ export function buildStore(host, startArg) {
       h('span', { class: 'st-acct-t' }, st.me ? st.me.name : 'Sign in')
     );
     const left = stack.length > 1 ? h('button', { class: 'btn ghost small icon', title: 'Back', 'aria-label': 'Back', onclick: back }, ico('chevronl', 18)) : h('span', { class: 'st-logo' }, ico('store', 20));
-    const title = h('b', { class: 'st-title' }, { home: 'Store', detail: 'App details', account: 'Account', submit: 'Request an app', feedback: 'Message the admin', review: 'Review requests' }[view.name] || 'Store');
-    return h('div', { class: 'st-head' }, left, title, h('span', { class: 'grow' }), view.name === 'home' && st.me && st.me.reviewer && h('button', { class: 'btn small ghost', onclick: () => nav('review'), title: 'Review requests' }, ico('check', 15), h('span', { class: 'lbl' }, 'Review')), view.name === 'home' && h('button', { class: 'btn small st-req', onclick: () => nav('submit') }, ico('plus', 15), h('span', { class: 'lbl' }, 'Request an app')), account);
+    const title = h('b', { class: 'st-title' }, { home: 'Store', library: 'My library', detail: 'App details', account: 'Account', submit: 'Request an app', feedback: 'Message the admin', review: 'Review requests' }[view.name] || 'Store');
+    return h('div', { class: 'st-head' }, left, title, h('span', { class: 'grow' }), view.name === 'home' && st.me && st.me.reviewer && h('button', { class: 'btn small ghost', onclick: () => nav('review'), title: 'Review requests' }, ico('check', 15), h('span', { class: 'lbl' }, 'Review')), view.name === 'home' && h('button', { class: 'btn small', onclick: () => nav('library'), title: 'Your installed apps and updates' }, ico('package', 15), h('span', { class: 'lbl' }, 'My library'), (() => { const n = [...lib.states.values()].filter((s) => s === 'update').length; return n ? h('span', { class: 'st-dot' }, String(n)) : null; })()), view.name === 'home' && h('button', { class: 'btn small st-req', onclick: () => nav('submit') }, ico('plus', 15), h('span', { class: 'lbl' }, 'Request an app')), account);
   }
 
   async function render() {
@@ -159,7 +163,7 @@ export function buildStore(host, startArg) {
     const view = cur();
     const body = h('div', { class: 'st-scroll' });
     root.replaceChildren(header(view), body);
-    const views = { home: viewHome, detail: viewDetail, account: viewAccount, submit: viewSubmit, feedback: viewFeedback, review: viewReview };
+    const views = { home: viewHome, library: viewLibrary, detail: viewDetail, account: viewAccount, submit: viewSubmit, feedback: viewFeedback, review: viewReview };
     try {
       await views[view.name](body, view.arg, () => my === token && !destroyed);
     } catch (e) {
@@ -179,6 +183,110 @@ export function buildStore(host, startArg) {
       h('p', null, setup ? (e.code === 'no_db' ? 'The Store is not available on this site right now. Please try again later.' : msg) : msg),
       h('button', { class: 'btn primary', onclick: () => render() }, ico('refresh', 16), 'Try again')
     );
+  }
+
+  /* ------------------------------------------------------------ library */
+  async function viewLibrary(body, _arg, live) {
+    const SRC = { zip: 'ZIP file', folder: 'Folder', github: 'GitHub', url: 'Web link', link: 'Website' };
+    const summary = h('div', { class: 'hint' });
+    const checkBtn = h('button', { class: 'btn', type: 'button' }, ico('refresh', 15), 'Check for updates');
+    const allBtn = h('button', { class: 'btn primary', type: 'button', hidden: true }, ico('download', 15), 'Update all');
+    const list = h('div', { class: 'lib-list' });
+    body.append(h('div', { class: 'st-center wide' }, h('div', { class: 'lib-bar' }, h('div', { class: 'grow' }, h('h3', { class: 'st-h' }, 'Installed apps'), summary), checkBtn, allBtn), list));
+    const busyRows = new Map(); // id → text while updating
+    let working = false;
+
+    const label = (a) => {
+      if (busyRows.has(a.id)) return busyRows.get(a.id);
+      const k = updateKind(a);
+      if (k === 'live') return 'Website · always up to date';
+      if (k === 'manual') return (SRC[a.source] || 'ZIP file') + ' · update by installing the new file';
+      return { update: 'Update available', current: 'Up to date', unknown: 'Not checked yet', error: 'Could not check' }[lib.states.get(a.id)] || 'Not checked yet';
+    };
+    const pending = () => host.apps().filter((a) => ['update', 'unknown'].includes(lib.states.get(a.id)) && updateKind(a) === 'github');
+
+    function draw() {
+      if (!live()) return;
+      const apps = [...host.apps()].sort((x, y) => x.name.localeCompare(y.name));
+      const todo = pending();
+      const ups = todo.filter((a) => lib.states.get(a.id) === 'update').length;
+      allBtn.hidden = todo.length === 0;
+      allBtn.disabled = checkBtn.disabled = working;
+      allBtn.replaceChildren(ico('download', 15), ups ? `Update all (${todo.length})` : `Update all (${todo.length})`);
+      summary.textContent = !apps.length ? '' : lib.checkedAt ? `${apps.length} app${apps.length === 1 ? '' : 's'} · ${ups ? ups + ' with updates' : 'everything is up to date'} · checked ${ago(lib.checkedAt)}` : `${apps.length} app${apps.length === 1 ? '' : 's'}`;
+      if (!apps.length) {
+        list.replaceChildren(h('div', { class: 'st-empty' }, h('div', { class: 'st-empty-ico' }, ico('package', 34)), h('h3', null, 'Nothing installed yet'), h('p', null, 'Apps you get from the Store or install yourself will be listed here.'), h('button', { class: 'btn primary', onclick: () => back() }, ico('store', 15), 'Browse the Store')));
+        return;
+      }
+      list.replaceChildren(
+        ...apps.map((a) => {
+          const st8 = lib.states.get(a.id);
+          const can = updateKind(a) === 'github' && !busyRows.has(a.id);
+          const warn = st8 === 'update' || st8 === 'unknown';
+          return h(
+            'div',
+            { class: 'lib-row' },
+            appTile(a),
+            h('div', { class: 'lib-t' }, h('b', null, a.name, a.version ? h('span', { class: 'lib-v' }, ' v' + a.version.replace(/^v/i, '')) : ''), h('span', { class: warn ? 'lib-warn' : st8 === 'error' ? 'lib-err' : '' }, label(a))),
+            can && warn && h('button', { class: 'btn small primary', type: 'button', disabled: working, onclick: () => run([a]) }, 'Update'),
+            h('button', { class: 'btn small', type: 'button', onclick: () => host.openApp(a) }, 'Open')
+          );
+        })
+      );
+    }
+
+    async function check() {
+      working = true;
+      checkBtn.disabled = true;
+      summary.textContent = 'Checking…';
+      try {
+        const res = await checkUpdates(host.apps());
+        res.forEach((v, k) => lib.states.set(k, v));
+        lib.checkedAt = Date.now();
+        const failed = [...res.values()].filter((v) => v === 'error').length;
+        if (failed && failed === res.size) toast('Could not reach GitHub. Check your connection and try again.', { kind: 'error' });
+      } finally {
+        working = false;
+        draw();
+      }
+    }
+
+    async function run(apps) {
+      working = true;
+      draw();
+      let ok = 0;
+      let bad = 0;
+      for (const a of apps) {
+        busyRows.set(a.id, 'Updating…');
+        draw();
+        try {
+          await updateApp(a, (p) => {
+            busyRows.set(a.id, `Updating… ${Math.round(p * 100)}%`);
+            if (live()) draw();
+          });
+          lib.states.set(a.id, 'current');
+          ok++;
+        } catch (e) {
+          lib.states.set(a.id, 'error');
+          bad++;
+          toast(`${a.name}: ${e.message || 'update failed'}`, { kind: 'error' });
+        }
+        busyRows.delete(a.id);
+      }
+      working = false;
+      await host.reloadApps();
+      if (ok) {
+        toast(ok === 1 ? 'Updated 1 app.' : `Updated ${ok} apps.`, { kind: 'success' });
+        host.notify?.('Apps updated', ok === 1 ? `${apps[0].name} is now up to date.` : `${ok} apps were updated from the Store library.`);
+      }
+      draw();
+    }
+
+    checkBtn.addEventListener('click', check);
+    allBtn.addEventListener('click', () => run(pending()));
+    updaters.add(draw);
+    draw();
+    if (!lib.checkedAt || Date.now() - lib.checkedAt > 10 * 60 * 1000) check();
   }
 
   /* --------------------------------------------------------------- home */
@@ -723,13 +831,13 @@ export function buildStore(host, startArg) {
 
   /* -------------------------------------------------------------- start */
   stack.push({ name: 'home' });
-  if (startArg && ['feedback', 'review', 'account', 'submit'].includes(startArg.view)) stack.push({ name: startArg.view });
+  if (startArg && ['feedback', 'review', 'account', 'submit', 'library'].includes(startArg.view)) stack.push({ name: startArg.view });
   render();
 
   return {
     el: root,
     go(view, arg) {
-      if (['submit', 'feedback', 'review', 'account'].includes(view)) nav(view);
+      if (['submit', 'feedback', 'review', 'account', 'library'].includes(view)) nav(view);
       else if (view === 'detail' && arg) nav('detail', arg);
     },
     destroy() {
