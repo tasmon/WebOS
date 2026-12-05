@@ -6,7 +6,7 @@ import { tileColor, appTile } from './tile.js';
 import { checkUpdates, updateApp, updateKind } from './library.js';
 
 // What the last update check found (kept while WebOS is open so the Library opens instantly).
-const lib = { states: new Map(), checkedAt: 0 };
+const lib = { states: new Map(), checkedAt: 0, errors: new Map() };
 import { get, post, del, ApiError } from './store-api.js';
 
 const SAFE_IMG = /^https:\/\/(raw\.githubusercontent\.com|avatars\.githubusercontent\.com|github\.com)\//;
@@ -201,19 +201,21 @@ export function buildStore(host, startArg) {
       const k = updateKind(a);
       if (k === 'live') return 'Website · always up to date';
       if (k === 'manual') return (SRC[a.source] || 'ZIP file') + ' · update by installing the new file';
-      return { update: 'Update available', current: 'Up to date', unknown: 'Not checked yet', error: 'Could not check' }[lib.states.get(a.id)] || 'Not checked yet';
+      if (lib.states.get(a.id) === 'error') return lib.errors.get(a.id) || 'Could not find this app on GitHub';
+      return { update: 'Update available', current: 'Up to date · re-download anytime', unknown: 'Version not compared · can be re-downloaded' }[lib.states.get(a.id)] || 'Not checked yet';
     };
-    const pending = () => host.apps().filter((a) => ['update', 'unknown'].includes(lib.states.get(a.id)) && updateKind(a) === 'github');
+    const ghApps = () => host.apps().filter((a) => updateKind(a) === 'github'); // every GitHub app can be re-downloaded
 
     function draw() {
       if (!live()) return;
       const apps = [...host.apps()].sort((x, y) => x.name.localeCompare(y.name));
-      const todo = pending();
+      const todo = ghApps();
       const ups = todo.filter((a) => lib.states.get(a.id) === 'update').length;
       allBtn.hidden = todo.length === 0;
       allBtn.disabled = checkBtn.disabled = working;
-      allBtn.replaceChildren(ico('download', 15), ups ? `Update all (${todo.length})` : `Update all (${todo.length})`);
-      summary.textContent = !apps.length ? '' : lib.checkedAt ? `${apps.length} app${apps.length === 1 ? '' : 's'} · ${ups ? ups + ' with updates' : 'everything is up to date'} · checked ${ago(lib.checkedAt)}` : `${apps.length} app${apps.length === 1 ? '' : 's'}`;
+      allBtn.replaceChildren(ico('download', 15), `Update all (${todo.length})`);
+      allBtn.title = 'Downloads every GitHub app again and replaces its old files';
+      summary.textContent = !apps.length ? '' : lib.checkedAt ? `${apps.length} app${apps.length === 1 ? '' : 's'} · ${ups ? ups + ' with updates' : 'no newer versions found'} · checked ${ago(lib.checkedAt)}` : `${apps.length} app${apps.length === 1 ? '' : 's'}`;
       if (!apps.length) {
         list.replaceChildren(h('div', { class: 'st-empty' }, h('div', { class: 'st-empty-ico' }, ico('package', 34)), h('h3', null, 'Nothing installed yet'), h('p', null, 'Apps you get from the Store or install yourself will be listed here.'), h('button', { class: 'btn primary', onclick: () => back() }, ico('store', 15), 'Browse the Store')));
         return;
@@ -222,13 +224,13 @@ export function buildStore(host, startArg) {
         ...apps.map((a) => {
           const st8 = lib.states.get(a.id);
           const can = updateKind(a) === 'github' && !busyRows.has(a.id);
-          const warn = st8 === 'update' || st8 === 'unknown';
+          const warn = st8 === 'update';
           return h(
             'div',
             { class: 'lib-row' },
             appTile(a),
             h('div', { class: 'lib-t' }, h('b', null, a.name, a.version ? h('span', { class: 'lib-v' }, ' v' + a.version.replace(/^v/i, '')) : ''), h('span', { class: warn ? 'lib-warn' : st8 === 'error' ? 'lib-err' : '' }, label(a))),
-            can && warn && h('button', { class: 'btn small primary', type: 'button', disabled: working, onclick: () => run([a]) }, 'Update'),
+            can && h('button', { class: warn ? 'btn small primary' : 'btn small', type: 'button', disabled: working, onclick: () => run([a]) }, warn ? 'Update' : 'Re-download'),
             h('button', { class: 'btn small', type: 'button', onclick: () => host.openApp(a) }, 'Open')
           );
         })
@@ -240,11 +242,11 @@ export function buildStore(host, startArg) {
       checkBtn.disabled = true;
       summary.textContent = 'Checking…';
       try {
-        const res = await checkUpdates(host.apps());
+        lib.errors.clear();
+        const res = await checkUpdates(host.apps(), null, lib.errors);
         res.forEach((v, k) => lib.states.set(k, v));
         lib.checkedAt = Date.now();
-        const failed = [...res.values()].filter((v) => v === 'error').length;
-        if (failed && failed === res.size) toast('Could not reach GitHub. Check your connection and try again.', { kind: 'error' });
+        if (res.size && [...res.values()].every((v) => v === 'unknown') && !navigator.onLine) toast('You are offline. Connect to the internet to check for updates.', { kind: 'error' });
       } finally {
         working = false;
         draw();
@@ -268,13 +270,14 @@ export function buildStore(host, startArg) {
           ok++;
         } catch (e) {
           lib.states.set(a.id, 'error');
+          lib.errors.set(a.id, e.message || 'Update failed');
           bad++;
-          toast(`${a.name}: ${e.message || 'update failed'}`, { kind: 'error' });
         }
         busyRows.delete(a.id);
       }
       working = false;
       await host.reloadApps();
+      if (bad) toast(bad === 1 ? 'One app could not be updated. See the list for the reason.' : `${bad} apps could not be updated. See the list for the reasons.`, { kind: 'error' });
       if (ok) {
         toast(ok === 1 ? 'Updated 1 app.' : `Updated ${ok} apps.`, { kind: 'success' });
         host.notify?.('Apps updated', ok === 1 ? `${apps[0].name} is now up to date.` : `${ok} apps were updated from the Store library.`);
@@ -283,7 +286,7 @@ export function buildStore(host, startArg) {
     }
 
     checkBtn.addEventListener('click', check);
-    allBtn.addEventListener('click', () => run(pending()));
+    allBtn.addEventListener('click', () => run(ghApps()));
     updaters.add(draw);
     draw();
     if (!lib.checkedAt || Date.now() - lib.checkedAt > 10 * 60 * 1000) check();

@@ -9,7 +9,7 @@ Install websites as apps, open them in windows, add online services as shortcuts
 
 [![Open WebOS](https://img.shields.io/badge/Open-webos.asf.run-4f7cff?style=for-the-badge&logo=googlechrome&logoColor=white)](https://webos.asf.run)
 
-[![Version](https://img.shields.io/badge/version-1.4.0-4f7cff?style=flat-square)](https://github.com/tasmon/WebOS)
+[![Version](https://img.shields.io/badge/version-1.4.1-4f7cff?style=flat-square)](https://github.com/tasmon/WebOS)
 [![License: MIT](https://img.shields.io/badge/license-MIT-64748b?style=flat-square)](LICENSE)
 [![Installable PWA](https://img.shields.io/badge/installable-PWA-8b5cf6?style=flat-square)](#-install-webos-itself)
 [![Works offline](https://img.shields.io/badge/works-offline-22c55e?style=flat-square)](#-works-offline)
@@ -150,7 +150,7 @@ Right-click the desktop → **Add widget…** (or Settings → Desktop). Widgets
 
 ## 📚 Library and updates
 
-Open the Store and press **My library** to see every installed app. **Check for updates** compares GitHub apps with their newest version, and **Update all** brings them up to date in one go, keeping each app's saved data. Websites are always current; ZIP and folder apps are updated by installing the new file.
+Open the Store and press **My library** to see every installed app. **Check for updates** compares GitHub apps with their newest version, and **Update all** downloads every GitHub app again and replaces its old files in one go, keeping each app's saved data. Websites are always current; ZIP and folder apps are updated by installing the new file.
 
 ---
 
