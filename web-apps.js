@@ -1,10 +1,10 @@
-// WebOS — web shortcuts: add any website as an app icon that opens in a WebOS window (or its own browser window).
+// FunDesk WEB-OS — web shortcuts: add any website as an app icon that opens in a FunDesk WEB-OS window (or its own browser window).
 import { resizeImage } from './icon-pick.js';
 import { h, ico, modal, toast } from './ui.js';
 import { getApp, putApp } from './db.js';
 import { api } from './store-api.js';
 
-/* Many popular sites tell the browser "never show me inside another page". WebOS cannot override that, so for
+/* Many popular sites tell the browser "never show me inside another page". FunDesk WEB-OS cannot override that, so for
  * these we default to opening them in their own browser window, which still feels like an app on a computer. */
 const NO_FRAME = [
   'whatsapp.com', 'facebook.com', 'messenger.com', 'instagram.com', 'x.com', 'twitter.com', 'google.com', 'gmail.com',
@@ -25,7 +25,7 @@ export const blocksFraming = (url) => {
 };
 
 const frameCache = new Map();
-/** Can this site be shown inside a WebOS window? Known sites are answered at once; for others the server reads the site's own rules. */
+/** Can this site be shown inside a FunDesk WEB-OS window? Known sites are answered at once; for others the server reads the site's own rules. */
 export async function canFrame(url) {
   if (blocksFraming(url)) return false;
   const host = hostOf(url);
@@ -113,9 +113,9 @@ export function openPopup(url, w = 1100, hgt = 760) {
 // "popup" is what most people want: the site runs in its own browser tab or window, exactly as the website intends.
 const MODES = [
   { value: 'popup', label: 'In its own browser tab (recommended)' },
-  { value: 'window', label: 'Inside a WebOS window' },
+  { value: 'window', label: 'Inside a FunDesk WEB-OS window' },
 ];
-const LABELS = { popup: 'In its own browser tab', window: 'Inside a WebOS window', tab: 'In a new browser tab' };
+const LABELS = { popup: 'In its own browser tab', window: 'Inside a FunDesk WEB-OS window', tab: 'In a new browser tab' };
 export const modeLabel = (m) => LABELS[m] || LABELS.popup;
 
 /** A new web shortcut record, ready for putApp(). Extra fields (for example storeId) can be passed in `extra`. */

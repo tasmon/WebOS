@@ -1,7 +1,7 @@
 {
   "id": "/",
-  "name": "WebOS",
-  "short_name": "WebOS",
+  "name": "FunDesk WEB-OS",
+  "short_name": "FunDesk",
   "description": "A tiny operating system in your browser. Install ZIP web apps and run them in windows, offline.",
   "start_url": "/",
   "scope": "/",

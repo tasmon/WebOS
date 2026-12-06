@@ -1,4 +1,4 @@
-// WebOS — Media Player: play music and video from your device (or a link), with a playlist.
+// FunDesk WEB-OS — Media Player: play music and video from your device (or a link), with a playlist.
 import { h, ico, toast, pickFile, promptBox } from './ui.js';
 
 const SPEEDS = [0.5, 0.75, 1, 1.25, 1.5, 2];
@@ -129,7 +129,7 @@ export function buildMedia(host) {
     paintList();
     if ('mediaSession' in navigator) {
       try {
-        navigator.mediaSession.metadata = new MediaMetadata({ title: it.name, artist: 'WebOS' });
+        navigator.mediaSession.metadata = new MediaMetadata({ title: it.name, artist: 'FunDesk WEB-OS' });
       } catch {}
     }
   }

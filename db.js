@@ -1,4 +1,4 @@
-// WebOS — IndexedDB storage for installed apps and their files.
+// FunDesk WEB-OS — IndexedDB storage for installed apps and their files.
 // NOTE: sw.js opens the same database. If you change the schema, change it there too.
 const DB_NAME = 'webos';
 const DB_VERSION = 1;

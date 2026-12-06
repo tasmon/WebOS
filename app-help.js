@@ -1,4 +1,4 @@
-// WebOS — Help: a user guide inside the OS.
+// FunDesk WEB-OS — Help: a user guide inside the OS.
 import { h, ico } from './ui.js';
 import { OS } from './config.js';
 
@@ -32,10 +32,10 @@ export function buildHelp(host) {
     section('store', 'The Store', [
       list(
         'Open Store from the desktop or start menu to browse apps. Every app is reviewed before it is listed.',
-        'GitHub apps are installed into WebOS. Web apps are shortcuts that open an online app in its own browser tab.',
+        'GitHub apps are installed into FunDesk WEB-OS. Web apps are shortcuts that open an online app in its own browser tab.',
         'Search, pick a category, or sort by downloads, rating or newest.',
         ['Press ', h('b', null, 'Get'), ' to add an app. Added apps show ', h('b', null, 'Open'), '.'],
-        'Ratings and comments come from people with a WebOS account. Sign in to leave your own.',
+        'Ratings and comments come from people with a FunDesk WEB-OS account. Sign in to leave your own.',
         'To suggest an app, create an account and choose Request an app. Send a GitHub repository or a website address. A repository with no index.html that runs online is listed as a web app.',
         'Pick security questions when you register: they let you reset a forgotten password.',
         ['You can also email ', h('a', { href: 'mailto:' + OS.email }, OS.email), ' to ask for a listing.']
@@ -66,7 +66,7 @@ export function buildHelp(host) {
     ]),
     section('globe', 'Built-in apps and web shortcuts', [
       list(
-        [h('b', null, 'Browser'), ': open websites inside a window, with bookmarks and a search box. Some sites refuse to be shown inside other pages, and WebOS cannot change that. For those, use Open in its own window.'],
+        [h('b', null, 'Browser'), ': open websites inside a window, with bookmarks and a search box. Some sites refuse to be shown inside other pages, and FunDesk WEB-OS cannot change that. For those, use Open in its own window.'],
         [h('b', null, 'Media Player'), ': play music and video from your device. Drop files on it or press Open. Space plays or pauses, arrows seek and change volume, F is full screen. Files are not kept after you close it.'],
         [h('b', null, 'PDF Reader'), ': open a PDF from your device, scroll, zoom and jump to a page. Its reading engine downloads only the first time you open it.'],
         [h('b', null, 'Tetris'), ': arrows move, Up rotates, Space drops, C holds, P pauses. On phones, use the buttons or swipe.'],
@@ -80,7 +80,7 @@ export function buildHelp(host) {
         [h('b', null, 'GitHub: '), 'paste ', code('owner/repo'), ' or a full github.com link. The repository must be public.'],
         [h('b', null, 'Web address: '), 'a direct link to a ZIP file. Some sites block this; if so, download the ZIP and drop it instead.']
       ),
-      h('p', null, 'Sharing: a link like ', code(`https://${OS.domain}/#install=github:owner/repo`), ' opens WebOS and starts installing that repository.'),
+      h('p', null, 'Sharing: a link like ', code(`https://${OS.domain}/#install=github:owner/repo`), ' opens FunDesk WEB-OS and starts installing that repository.'),
     ]),
     section('check', 'Which ZIP files work?', [
       list(
@@ -136,31 +136,31 @@ export function buildHelp(host) {
         'Clearing your browser’s site data for this address removes your apps. Make a backup first: Settings → Storage & backup → Export everything.',
         'A backup is a single .webos file. Use “Import a backup” in the same place on any device to get your apps and settings back.',
         'Each app has its own saved data. Uninstalling an app also deletes that data.',
-        'To update an app, install the newer ZIP again. WebOS offers to update it and keeps its saved data.'
+        'To update an app, install the newer ZIP again. FunDesk WEB-OS offers to update it and keeps its saved data.'
       ),
     ]),
-    section('download', 'Install WebOS on your phone or computer', [
+    section('download', 'Install FunDesk WEB-OS on your phone or computer', [
       list(
         ['Android (Chrome): menu ⋮ → ', h('b', null, 'Install app'), ' or ', h('b', null, 'Add to Home screen'), '.'],
         ['iPhone (Safari): Share → ', h('b', null, 'Add to Home Screen'), '.'],
-        ['Desktop Chrome or Edge: click the install icon in the address bar, or the download button on the WebOS taskbar.']
+        ['Desktop Chrome or Edge: click the install icon in the address bar, or the download button on the FunDesk WEB-OS taskbar.']
       ),
-      h('p', null, 'Once installed, WebOS opens like a normal app and works offline.'),
+      h('p', null, 'Once installed, FunDesk WEB-OS opens like a normal app and works offline.'),
     ]),
     section('alert', 'Troubleshooting', [
       list(
-        [h('b', null, 'An app will not open: '), 'WebOS needs service workers. Private or incognito windows and some strict browser settings turn them off. Use a normal window.'],
+        [h('b', null, 'An app will not open: '), 'FunDesk WEB-OS needs service workers. Private or incognito windows and some strict browser settings turn them off. Use a normal window.'],
         [h('b', null, 'The app window is blank: '), 'the ZIP may be source code, not a built site. Install the dist or build folder.'],
         [h('b', null, 'GitHub install fails: '), 'the repository must be public and the name spelled correctly. Otherwise download the ZIP and drop it in.'],
-        [h('b', null, 'An app asks me to sign in or cannot reach its server: '), 'WebOS runs static files only. Apps that call their own online services work only while you are online.'],
+        [h('b', null, 'An app asks me to sign in or cannot reach its server: '), 'FunDesk WEB-OS runs static files only. Apps that call their own online services work only while you are online.'],
         [h('b', null, 'Something looks stuck: '), 'choose Restart in the start menu, or reload the page.'],
         [h('b', null, 'Start over: '), 'Settings → Storage & backup → Factory reset removes all apps and settings.']
       ),
     ]),
     section('shield', 'Privacy and safety', [
       list(
-        'You do not need an account to use WebOS. An account is only used in the Store for ratings, comments and requests. No tracking, no analytics.',
-        'Apps run on the same address as WebOS, so they are not fully isolated from each other. Only install apps from people you trust.',
+        'You do not need an account to use FunDesk WEB-OS. An account is only used in the Store for ratings, comments and requests. No tracking, no analytics.',
+        'Apps run on the same address as FunDesk WEB-OS, so they are not fully isolated from each other. Only install apps from people you trust.',
         'The PIN lock keeps casual visitors out. It is not encryption.'
       ),
     ]),
@@ -169,8 +169,8 @@ export function buildHelp(host) {
   return h(
     'div',
     { class: 'help' },
-    h('header', null, h('h1', null, 'WebOS Help'), h('p', null, 'Everything you need to install and use web apps.')),
+    h('header', null, h('h1', null, 'FunDesk WEB-OS Help'), h('p', null, 'Everything you need to install and use web apps.')),
     sections,
-    h('footer', null, `WebOS ${OS.version} · ${OS.author} · `, h('a', { href: 'mailto:' + OS.email }, OS.email))
+    h('footer', null, `FunDesk WEB-OS ${OS.version} · ${OS.author} · `, h('a', { href: 'mailto:' + OS.email }, OS.email))
   );
 }

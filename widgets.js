@@ -1,4 +1,4 @@
-// WebOS — desktop widgets: small live panels you can place anywhere on the desktop.
+// FunDesk WEB-OS — desktop widgets: small live panels you can place anywhere on the desktop.
 import { h, ico, modal, toast } from './ui.js';
 import { settings } from './settings.js';
 

@@ -1,8 +1,8 @@
 {
-  "name": "webos-desktop",
-  "productName": "WebOS",
-  "version": "1.4.0",
-  "description": "WebOS for Windows and Linux: opens WebOS full screen in its own window.",
+  "name": "fundesk-web-os",
+  "productName": "FunDesk WEB-OS",
+  "version": "1.5.0",
+  "description": "FunDesk WEB-OS for Windows and Linux: opens FunDesk WEB-OS full screen in its own window.",
   "author": "LinkCore XYZ <info@linkcore.xyz>",
   "homepage": "https://linkcore.xyz",
   "license": "MIT",
@@ -16,8 +16,8 @@
     "electron-builder": "^25.1.8"
   },
   "build": {
-    "appId": "xyz.linkcore.webos",
-    "productName": "WebOS",
+    "appId": "xyz.linkcore.fundesk",
+    "productName": "FunDesk WEB-OS",
     "copyright": "LinkCore XYZ",
     "directories": {
       "output": "dist",
@@ -45,17 +45,17 @@
         }
       ],
       "icon": "build/icon.png",
-      "artifactName": "WebOS-Setup-${version}.${ext}"
+      "artifactName": "FunDesk-WEB-OS-Setup-${version}.${ext}"
     },
     "nsis": {
       "oneClick": false,
       "perMachine": false,
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
-      "shortcutName": "WebOS"
+      "shortcutName": "FunDesk WEB-OS"
     },
     "portable": {
-      "artifactName": "WebOS-Portable-${version}.${ext}"
+      "artifactName": "FunDesk-WEB-OS-Portable-${version}.${ext}"
     },
     "linux": {
       "target": [
@@ -65,7 +65,7 @@
       "icon": "build/icon.png",
       "category": "Utility",
       "maintainer": "LinkCore XYZ <info@linkcore.xyz>",
-      "artifactName": "WebOS-${version}.${ext}",
+      "artifactName": "FunDesk-WEB-OS-${version}.${ext}",
       "synopsis": "A tiny operating system that lives in your browser"
     },
     "publish": null

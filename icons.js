@@ -1,4 +1,4 @@
-// WebOS — built-in icon set (24x24, stroke based). Trusted markup only.
+// FunDesk WEB-OS — built-in icon set (24x24, stroke based). Trusted markup only.
 const P = {
   home: '<path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/>',
   grid: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
@@ -90,7 +90,7 @@ export function icon(name, size = 18) {
 }
 export const hasIcon = (n) => n in P;
 
-/** The WebOS logo as inline SVG (no image file needed, so it can never show as broken). */
+/** The FunDesk WEB-OS logo as inline SVG (no image file needed, so it can never show as broken). */
 export function logo(size = 48, cls = '') {
-  return `<svg class="${cls}" xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><rect width="512" height="512" rx="112" fill="#1b2140"/><rect x="118" y="142" width="300" height="250" rx="34" fill="#f2b134"/><rect x="96" y="120" width="300" height="250" rx="34" fill="#fff3e0"/><path d="M96 154a34 34 0 0 1 34-34h232a34 34 0 0 1 34 34v26H96z" fill="#ff6a3d"/><circle cx="134" cy="150" r="9" fill="#fff3e0"/><circle cx="164" cy="150" r="9" fill="#fff3e0"/><circle cx="194" cy="150" r="9" fill="#fff3e0"/><path d="M140 218 186 330 246 244 306 330 352 218" fill="none" stroke="#1b2140" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  return `<svg class="${cls}" xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><rect width="512" height="512" rx="112" fill="#1b2140"/><rect x="118" y="142" width="300" height="250" rx="34" fill="#f2b134"/><rect x="96" y="120" width="300" height="250" rx="34" fill="#fff3e0"/><path d="M96 154a34 34 0 0 1 34-34h232a34 34 0 0 1 34 34v26H96z" fill="#ff6a3d"/><circle cx="134" cy="150" r="9" fill="#fff3e0"/><circle cx="164" cy="150" r="9" fill="#fff3e0"/><circle cx="194" cy="150" r="9" fill="#fff3e0"/><path d="M184 334V214H322M184 274H294" fill="none" stroke="#1b2140" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 }

@@ -1,4 +1,4 @@
-// Tells WebOS it is running inside the desktop app, and gives it a safe way to toggle full screen.
+// Tells FunDesk WEB-OS it is running inside the desktop app, and gives it a safe way to toggle full screen.
 const { contextBridge, ipcRenderer } = require('electron');
 contextBridge.exposeInMainWorld('webosDesktop', {
   platform: process.platform,

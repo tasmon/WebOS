@@ -1,4 +1,4 @@
-// WebOS — "install WebOS as an app" (PWA) support.
+// FunDesk WEB-OS — "install FunDesk WEB-OS as an app" (PWA) support.
 let deferred = null;
 const subs = new Set();
 const emit = () => subs.forEach((f) => f());

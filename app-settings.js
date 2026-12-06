@@ -1,4 +1,4 @@
-// WebOS — Settings app.
+// FunDesk WEB-OS — Settings app.
 import { h, ico, switchEl, segmented, selectEl, rangeEl, confirmBox, promptBox, alertBox, toast, pickFile, download, formatBytes } from './ui.js';
 import { settings, ACCENTS, WALLPAPERS, setPin, hasPin } from './settings.js';
 import { setCustomWallpaper, removeCustomWallpaper, hasCustomWallpaper } from './wallpaper.js';
@@ -90,7 +90,7 @@ export function buildSettings(host, startSection = 'appearance') {
 
     return [
       h('h1', null, 'Appearance'),
-      h('p', { class: 'lead' }, 'Make WebOS look the way you like. Changes apply instantly.'),
+      h('p', { class: 'lead' }, 'Make FunDesk WEB-OS look the way you like. Changes apply instantly.'),
       ...group('Theme', h('div', { class: 'row col' }, h('div', { class: 'theme-prev' }, themeBtn('auto', 'Automatic'), themeBtn('light', 'Light'), themeBtn('dark', 'Dark')))),
       ...group('Accent colour', h('div', { class: 'row col' }, swatches)),
       ...group('Wallpaper', h('div', { class: 'row col' }, walls),
@@ -140,7 +140,7 @@ export function buildSettings(host, startSection = 'appearance') {
     h('h1', null, 'Windows'),
     h('p', { class: 'lead' }, 'How apps open and behave.'),
     ...group('Opening apps',
-      row('Open apps in', 'Choose between a WebOS window or a full browser tab.', seg('appOpenMode', [{ value: 'window', label: 'Window' }, { value: 'tab', label: 'New tab' }])),
+      row('Open apps in', 'Choose between a FunDesk WEB-OS window or a full browser tab.', seg('appOpenMode', [{ value: 'window', label: 'Window' }, { value: 'tab', label: 'New tab' }])),
       toggle('openMaximized', 'Open windows maximised'),
       toggle('fullscreenStart', 'Start in full screen (on your first tap or key press)')
     ),
@@ -187,19 +187,19 @@ export function buildSettings(host, startSection = 'appearance') {
     };
     return [
       h('h1', null, 'Security'),
-      h('p', { class: 'lead' }, 'Keep other people on this computer out of your WebOS.'),
+      h('p', { class: 'lead' }, 'Keep other people on this computer out of your FunDesk WEB-OS.'),
       ...group('Lock screen',
         row('PIN', 'Protects the lock screen. It is stored only as a salted hash in this browser.', pinState,
           h('button', { class: 'btn small', onclick: setNew }, hasPin() ? 'Change' : 'Set PIN'),
           hasPin() && h('button', { class: 'btn small danger', onclick: async () => { await setPin(''); settings.set('lockOnStart', false); toast('PIN removed.'); redraw(); } }, 'Remove')),
-        row('Lock on start', 'Ask for the PIN every time WebOS opens.', switchEl(settings.get('lockOnStart'), async (v) => {
+        row('Lock on start', 'Ask for the PIN every time FunDesk WEB-OS opens.', switchEl(settings.get('lockOnStart'), async (v) => {
           if (v && !hasPin()) { await alertBox('Set a PIN first', 'Choose a PIN above to use this option.'); return redraw(); }
           settings.set('lockOnStart', v);
         })),
         row('Lock now', null, h('button', { class: 'btn small', disabled: !hasPin(), onclick: () => host.lock() }, ico('lock', 14), 'Lock'))
       ),
       h('p', { class: 'hint', style: 'margin:-.4rem .3rem 1rem' }, 'The PIN is a convenience lock, not encryption. Anyone with access to this browser profile can still read its stored data.'),
-      ...group('Notifications', toggle('notifications', 'Show notifications', 'Pop-ups from WebOS and from apps.')),
+      ...group('Notifications', toggle('notifications', 'Show notifications', 'Pop-ups from FunDesk WEB-OS and from apps.')),
     ];
   }
 
@@ -227,10 +227,10 @@ export function buildSettings(host, startSection = 'appearance') {
       h('h1', null, 'Storage & backup'),
       h('p', { class: 'lead' }, 'Apps live inside your browser. Back them up to move them between computers.'),
       ...group('Usage', h('div', { class: 'row col' }, info, bar),
-        row('Keep data safe', 'Ask the browser not to delete WebOS data when disk space runs low.', persistChip,
+        row('Keep data safe', 'Ask the browser not to delete FunDesk WEB-OS data when disk space runs low.', persistChip,
           h('button', { class: 'btn small', onclick: async () => {
             const ok = await navigator.storage?.persist?.();
-            toast(ok ? 'Storage is now protected.' : 'The browser declined. Installing WebOS as an app often helps.', { kind: ok ? 'success' : 'info' });
+            toast(ok ? 'Storage is now protected.' : 'The browser declined. Installing FunDesk WEB-OS as an app often helps.', { kind: ok ? 'success' : 'info' });
             go('storage');
           } }, 'Protect'))
       ),
@@ -288,9 +288,9 @@ export function buildSettings(host, startSection = 'appearance') {
     return [
       h('h1', null, 'System'),
       h('p', { class: 'lead' }, `${OS.name} ${OS.version}`),
-      ...group('WebOS app',
-        row('Install WebOS on this device', 'Opens in its own window, launches from your desktop or home screen, and works offline.', status, installBtn),
-        row('Check for updates', 'WebOS updates itself when you are online. Force a refresh here.', h('button', { class: 'btn small', onclick: async () => {
+      ...group('FunDesk WEB-OS app',
+        row('Install FunDesk WEB-OS on this device', 'Opens in its own window, launches from your desktop or home screen, and works offline.', status, installBtn),
+        row('Check for updates', 'FunDesk WEB-OS updates itself when you are online. Force a refresh here.', h('button', { class: 'btn small', onclick: async () => {
           try {
             const reg = await navigator.serviceWorker.getRegistration();
             await reg?.update();
@@ -307,12 +307,12 @@ export function buildSettings(host, startSection = 'appearance') {
         row('Reset settings', 'Restores the default look and behaviour. Apps are kept.', h('button', { class: 'btn small', onclick: async () => {
           if (await confirmBox({ title: 'Reset all settings?', message: 'Your apps stay installed.', confirmLabel: 'Reset' })) { settings.reset(); go('system'); toast('Settings reset.', { kind: 'success' }); }
         } }, 'Reset')),
-        row('Factory reset', 'Removes every app, setting and saved file, then restarts WebOS.', h('button', { class: 'btn small danger', onclick: async () => {
+        row('Factory reset', 'Removes every app, setting and saved file, then restarts FunDesk WEB-OS.', h('button', { class: 'btn small danger', onclick: async () => {
           if (!(await confirmBox({ title: 'Erase everything?', message: 'All apps, their data and all settings will be permanently deleted from this browser.', confirmLabel: 'Erase everything', danger: true }))) return;
           await host.factoryReset();
         } }, 'Erase'))
       ),
-      ...group('About', row(OS.name, `By ${OS.author}`, h('button', { class: 'btn small', onclick: () => host.openSystem('about') }, 'About WebOS')))
+      ...group('About', row(OS.name, `By ${OS.author}`, h('button', { class: 'btn small', onclick: () => host.openSystem('about') }, 'About FunDesk WEB-OS')))
     ];
   }
 

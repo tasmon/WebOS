@@ -1,18 +1,18 @@
-/* WebOS service worker
+/* FunDesk WEB-OS service worker
  *  1. Serves installed apps from IndexedDB under /apps/<id>/...
- *  2. Injects a small compatibility layer into each app's HTML (per-app storage, WebOS API)
- *  3. Keeps the WebOS shell available offline (network first, cache fallback)
+ *  2. Injects a small compatibility layer into each app's HTML (per-app storage, FunDesk WEB-OS API)
+ *  3. Keeps the FunDesk WEB-OS shell available offline (network first, cache fallback)
  */
 'use strict';
 
-const VERSION = '1.4.1';
+const VERSION = '1.5.0';
 const SHELL_CACHE = 'webos-shell-' + VERSION;
 // Keep in sync with the files in the repository.
 const SHELL = [
   '/', '/index.html', '/style.css', '/main.js', '/config.js', '/icons.js', '/ui.js', '/db.js', '/tile.js',
   '/settings.js', '/wallpaper.js', '/pwa.js', '/wm.js', '/installer.js', '/install-ui.js',
   '/app-manager.js', '/app-settings.js', '/app-about.js', '/app-help.js', '/app-store.js', '/store-api.js', '/web-apps.js', '/icon-pick.js', '/widgets.js', '/library.js', '/tile-art.js', '/app-browser.js', '/app-media.js', '/app-pdf.js', '/app-tetris.js', '/jszip.min.js', '/icon.svg', '/icon-192.png',
-  '/wallpapers/dunes.svg', '/icon-512.png', '/icon-maskable-512.png', '/manifest.webmanifest',
+  '/wallpapers/fun.svg', '/icon-512.png', '/icon-maskable-512.png', '/manifest.webmanifest',
 ];
 
 const MIME = {
@@ -82,11 +82,11 @@ self.addEventListener('activate', (event) => {
 });
 
 /* ---------------------------------------------------------- icon fallback */
-// If the icon files are missing from the server, WebOS still needs icons (tab icon, home screen, install).
+// If the icon files are missing from the server, FunDesk WEB-OS still needs icons (tab icon, home screen, install).
 // The SVG is built in here; the PNGs are drawn by the page on first run (main.js) and kept in this cache.
 const ICON_CACHE = 'webos-icons';
 const ICON_PATHS = ['/icon.svg', '/icon-192.png', '/icon-512.png', '/icon-maskable-512.png'];
-const LOGO_SVG = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"512\" height=\"512\" viewBox=\"0 0 512 512\"><rect width=\"512\" height=\"512\" rx=\"112\" fill=\"#1b2140\"/><rect x=\"118\" y=\"142\" width=\"300\" height=\"250\" rx=\"34\" fill=\"#f2b134\"/><rect x=\"96\" y=\"120\" width=\"300\" height=\"250\" rx=\"34\" fill=\"#fff3e0\"/><path d=\"M96 154a34 34 0 0 1 34-34h232a34 34 0 0 1 34 34v26H96z\" fill=\"#ff6a3d\"/><circle cx=\"134\" cy=\"150\" r=\"9\" fill=\"#fff3e0\"/><circle cx=\"164\" cy=\"150\" r=\"9\" fill=\"#fff3e0\"/><circle cx=\"194\" cy=\"150\" r=\"9\" fill=\"#fff3e0\"/><path d=\"M140 218 186 330 246 244 306 330 352 218\" fill=\"none\" stroke=\"#1b2140\" stroke-width=\"30\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>";
+const LOGO_SVG = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"512\" height=\"512\" viewBox=\"0 0 512 512\"><rect width=\"512\" height=\"512\" rx=\"112\" fill=\"#1b2140\"/><rect x=\"118\" y=\"142\" width=\"300\" height=\"250\" rx=\"34\" fill=\"#f2b134\"/><rect x=\"96\" y=\"120\" width=\"300\" height=\"250\" rx=\"34\" fill=\"#fff3e0\"/><path d=\"M96 154a34 34 0 0 1 34-34h232a34 34 0 0 1 34 34v26H96z\" fill=\"#ff6a3d\"/><circle cx=\"134\" cy=\"150\" r=\"9\" fill=\"#fff3e0\"/><circle cx=\"164\" cy=\"150\" r=\"9\" fill=\"#fff3e0\"/><circle cx=\"194\" cy=\"150\" r=\"9\" fill=\"#fff3e0\"/><path d=\"M184 334V214H322M184 274H294\" fill=\"none\" stroke=\"#1b2140\" stroke-width=\"30\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>";
 async function iconResponse(req, path) {
   try {
     const res = await fetch(req);
@@ -302,14 +302,14 @@ function appShim(APP) {
     }
   } catch (e) {}
 
-  // Apps cannot register their own service workers inside WebOS (WebOS already serves them).
+  // Apps cannot register their own service workers inside FunDesk WEB-OS (FunDesk WEB-OS already serves them).
   try {
     ServiceWorkerContainer.prototype.register = function () {
-      return Promise.reject(new DOMException('Service workers are disabled for apps running inside WebOS.', 'SecurityError'));
+      return Promise.reject(new DOMException('Service workers are disabled for apps running inside FunDesk WEB-OS.', 'SecurityError'));
     };
   } catch (e) {}
 
-  /* ---- WebOS API ---- */
+  /* ---- FunDesk WEB-OS API ---- */
   function send(m) {
     if (!inFrame) return;
     m.webos = 1;

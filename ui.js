@@ -1,4 +1,4 @@
-// WebOS — small UI toolkit: element builder, dialogs, toasts, context menus, helpers.
+// FunDesk WEB-OS — small UI toolkit: element builder, dialogs, toasts, context menus, helpers.
 import { icon } from './icons.js';
 export { icon };
 

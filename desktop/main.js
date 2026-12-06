@@ -1,5 +1,5 @@
-// WebOS Desktop — opens WebOS in its own window, full screen by default.
-// It is a thin shell around the website: updates to WebOS arrive on their own, and installed apps keep working offline.
+// FunDesk WEB-OS Desktop — opens FunDesk WEB-OS in its own window, full screen by default.
+// It is a thin shell around the website: updates to FunDesk WEB-OS arrive on their own, and installed apps keep working offline.
 const { app, BrowserWindow, shell, session, Menu, ipcMain } = require('electron');
 const path = require('path');
 const fs = require('fs');
@@ -48,7 +48,7 @@ function create() {
     fullscreen: st.fullscreen !== false, // full screen the first time and until you leave it
     autoHideMenuBar: true,
     backgroundColor: '#10131a',
-    title: 'WebOS',
+    title: 'FunDesk WEB-OS',
     icon: path.join(__dirname, 'build', 'icon.png'),
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false, sandbox: true, spellcheck: false },
   });
@@ -59,7 +59,7 @@ function create() {
     if (isMain && code !== -3) win.loadFile(path.join(__dirname, 'offline.html'), { query: { url } });
   });
 
-  // Links: WebOS "own window" shortcuts open as real app windows; everything else opens in your normal browser.
+  // Links: FunDesk WEB-OS "own window" shortcuts open as real app windows; everything else opens in your normal browser.
   win.webContents.setWindowOpenHandler(({ url, features }) => {
     if (!/^https?:/i.test(url)) return { action: 'deny' };
     if (/popup|width=/i.test(features || '') && !isHome(url)) {
@@ -83,7 +83,7 @@ function create() {
   win.on('closed', () => (win = null));
 }
 
-// Only WebOS itself may use the screen, clipboard, notifications and so on.
+// Only FunDesk WEB-OS itself may use the screen, clipboard, notifications and so on.
 function lockPermissions() {
   session.defaultSession.setPermissionRequestHandler((wc, permission, cb) => {
     const ok = ['fullscreen', 'notifications', 'clipboard-sanitized-write', 'clipboard-read', 'media', 'geolocation', 'pointerLock'];

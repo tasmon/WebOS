@@ -1,4 +1,4 @@
-// WebOS — app icon tiles (installed apps use their own icon, or a coloured letter).
+// FunDesk WEB-OS — app icon tiles (installed apps use their own icon, or a coloured letter).
 import { h, ico } from './ui.js';
 import { TILE_ART } from './tile-art.js';
 
@@ -34,7 +34,7 @@ export function appTile(app) {
   const url = iconUrl(app) || (app.kind === 'link' && app.favicon) || null;
   const t = h('span', { class: 'tile' });
   if (url) {
-    const img = h('img', { src: url, alt: '', draggable: 'false', referrerpolicy: 'no-referrer', class: /svg/.test(app.icon?.type || '') ? '' : '' });
+    const img = h('img', { src: url, alt: '', draggable: 'false', referrerpolicy: 'no-referrer', class: iconUrl(app) ? '' : 'plate' });
     const fallback = () => {
       img.replaceWith(letter(app));
       t.style.background = gradient(app.name);

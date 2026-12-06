@@ -1,4 +1,4 @@
-// WebOS — hand-drawn glyphs for the built-in app tiles (48 × 48). Colours come from CSS classes in style.css (.g-*),
+// FunDesk WEB-OS — hand-drawn glyphs for the built-in app tiles (48 × 48). Colours come from CSS classes in style.css (.g-*),
 // and --c is the tile's own colour, so each glyph is drawn in cream, white and one warm accent on that colour.
 const P = (d, c) => `<path class="${c}" d="${d}"/>`;
 

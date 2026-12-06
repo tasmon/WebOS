@@ -1,13 +1,13 @@
-# Make apps for WebOS
+# Make apps for FunDesk WEB-OS
 
-This guide is for people who build apps to run inside WebOS or want them listed in the Store. If you only want to use WebOS, read the [README](README.md).
+This guide is for people who build apps to run inside FunDesk WEB-OS or want them listed in the Store. If you only want to use FunDesk WEB-OS, read the [README](README.md).
 
 ---
 
 ## The quick version
 
 1. Build your app as a normal static website with an `index.html`.
-2. Optionally add a `webos.json` so it looks right in WebOS.
+2. Optionally add a `webos.json` so it looks right in FunDesk WEB-OS.
 3. Put it on a **public GitHub repository**.
 4. Install it to test: paste `owner/repo` into **Install app**, or open `https://webos.asf.run/#install=github:owner/repo`.
 5. Happy with it? Open the **Store**, press **Request an app** and send the repository.
@@ -16,17 +16,17 @@ This guide is for people who build apps to run inside WebOS or want them listed 
 
 ## What kind of app works
 
-| Your app | How WebOS treats it |
+| Your app | How FunDesk WEB-OS treats it |
 | --- | --- |
-| A static site (HTML, CSS, JavaScript) with an `index.html` | Installed into WebOS. Works offline. |
-| A React, Vue, Svelte or Vite project | Install the **built** folder (`dist`, `build`, `public` or `docs`). WebOS finds that folder for you if it holds the `index.html`. |
+| A static site (HTML, CSS, JavaScript) with an `index.html` | Installed into FunDesk WEB-OS. Works offline. |
+| A React, Vue, Svelte or Vite project | Install the **built** folder (`dist`, `build`, `public` or `docs`). FunDesk WEB-OS finds that folder for you if it holds the `index.html`. |
 | An app that needs its own server or database | Not installable. If it runs online (GitHub Pages, Vercel or any host), list it as a **web app**, which opens it in its own browser tab. |
 
 Limits: up to 6000 files and 400 MB per app.
 
 ---
 
-## Make your app look right in WebOS
+## Make your app look right in FunDesk WEB-OS
 
 Any static site works as is. To control how it appears, add a `webos.json` file next to your `index.html`.
 
@@ -45,13 +45,13 @@ Any static site works as is. To control how it appears, add a `webos.json` file 
 
 `display` can be `window`, `fullscreen` (opens maximised) or `tab` (opens in a browser tab).
 
-Without a `webos.json`, WebOS reads the name, description and icon from `manifest.json`, `<title>`, `<meta>` and `<link rel="icon">`.
+Without a `webos.json`, FunDesk WEB-OS reads the name, description and icon from `manifest.json`, `<title>`, `<meta>` and `<link rel="icon">`.
 
-**Updates.** Raise `version` and install again. WebOS offers to update the app and keeps its saved data.
+**Updates.** Raise `version` and install again. FunDesk WEB-OS offers to update the app and keeps its saved data.
 
-### Talk to WebOS from your app
+### Talk to FunDesk WEB-OS from your app
 
-Apps can use a small global API:
+Apps can use a small global API. Its name is still `WebOS` (the earlier name of the project), so apps written before the rename keep working:
 
 ```js
 WebOS.notify('Saved', 'Your note was saved'); // shows a notification
@@ -63,9 +63,9 @@ addEventListener('webos:env', e => {});        // fires when the theme changes
 
 ### Good to know
 
-- Root-relative URLs such as `/css/site.css` are handled: WebOS points them back inside your app.
+- Root-relative URLs such as `/css/site.css` are handled: FunDesk WEB-OS points them back inside your app.
 - `localStorage`, `sessionStorage` and IndexedDB are separate for each app.
-- Apps cannot register their own service worker, because WebOS already serves them.
+- Apps cannot register their own service worker, because FunDesk WEB-OS already serves them.
 - If your app is a single-page app, unknown paths fall back to `index.html`.
 - Design for phones too. On small screens the window fills the display.
 - Use relative paths and keep everything the app needs inside the folder, so it works offline.
@@ -86,15 +86,15 @@ The Store lists apps that the admin (or an approved reviewer) has checked.
 
 **Web apps**
 
-- If your repository has **no `index.html`** because the app runs online (GitHub Pages, Vercel or another host), WebOS lists it as a web app. It uses the repository's website address, or the GitHub Pages address, or the address you type in the request.
+- If your repository has **no `index.html`** because the app runs online (GitHub Pages, Vercel or another host), FunDesk WEB-OS lists it as a web app. It uses the repository's website address, or the GitHub Pages address, or the address you type in the request.
 - You can also send **just a website address** with no repository. Choose *Website link* in the request form.
-- Web apps open in their own browser tab. Many sites forbid being shown inside another page, so WebOS does not frame them by default.
+- Web apps open in their own browser tab. Many sites forbid being shown inside another page, so FunDesk WEB-OS does not frame them by default.
 
 **After you send a request**
 
 - Your request is reviewed. You see its status, and a note if it is not accepted, on your Store account page.
 - **Reviewer accounts.** If 5 of your requests are approved in a row, you can ask to become an app reviewer from your account page. Reviewers help approve or reject requests from other people. They cannot change or delete apps that the admin added, or decisions the admin made.
-- Found a problem or want a feature? Use **About → Send feedback** in WebOS.
+- Found a problem or want a feature? Use **About → Send feedback** in FunDesk WEB-OS.
 
 ---
 
@@ -114,7 +114,7 @@ Open the App Manager to see an app's size and files, clear its saved data, or re
 
 ## Security note for app makers
 
-Apps run on the **same origin** as WebOS, because a static host cannot give every app its own domain. An installed app could in theory read other apps' stored data, so people are asked to install only apps they trust. Keep your app free of tracking, hidden requests and anything surprising. Never ask for people's WebOS password or anything similar.
+Apps run on the **same origin** as FunDesk WEB-OS, because a static host cannot give every app its own domain. An installed app could in theory read other apps' stored data, so people are asked to install only apps they trust. Keep your app free of tracking, hidden requests and anything surprising. Never ask for people's FunDesk WEB-OS password or anything similar.
 
 ---
 

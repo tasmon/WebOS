@@ -1,5 +1,5 @@
 'use strict';
-/* WebOS Store API: one Vercel function that handles every /api/* request.
+/* FunDesk WEB-OS Store API: one Vercel function that handles every /api/* request.
  *
  * Needs (set in Vercel -> Settings -> Environment Variables):
  *   ADMIN_PASSWORD        your admin password for /admin            (required)

@@ -1,4 +1,4 @@
-// WebOS — keeps track of which installed apps have an update, and updates them.
+// FunDesk WEB-OS — keeps track of which installed apps have an update, and updates them.
 import { parseGitHubUrl, latestRev, updateFromGitHub } from './installer.js';
 import { putApp } from './db.js';
 
@@ -11,7 +11,7 @@ export function updateKind(app) {
 
 /**
  * Looks at every GitHub app and says what is new. Returns Map(id → 'current' | 'update' | 'unknown' | 'error').
- * 'unknown' means the app was installed before WebOS tracked versions: updating it once fixes that.
+ * 'unknown' means the app was installed before FunDesk WEB-OS tracked versions: updating it once fixes that.
  */
 export async function checkUpdates(apps, onEach, errors) {
   const out = new Map();

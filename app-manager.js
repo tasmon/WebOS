@@ -1,4 +1,4 @@
-// WebOS — App Manager: list, inspect, update, back up and remove installed apps.
+// FunDesk WEB-OS — App Manager: list, inspect, update, back up and remove installed apps.
 import { h, ico, formatBytes, formatDate, promptBox, confirmBox, download, toast, selectEl } from './ui.js';
 import { appTile } from './tile.js';
 import { exportAppZip } from './installer.js';

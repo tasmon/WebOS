@@ -1,4 +1,5 @@
-// WebOS — turns ZIP files / folders / GitHub repos / URLs into installed apps.
+// FunDesk WEB-OS — turns ZIP files / folders / GitHub repos / URLs into installed apps.
+import { tidyImage } from './icon-pick.js';
 import { saveAppWithFiles, getApp, listApps, getAppFiles, deleteApp, putApp } from './db.js';
 
 const MAX_FILES = 6000;
@@ -212,7 +213,7 @@ export async function readUrlZip(url, onProgress) {
 
 /* ---------------------------------------------------------------- inspect */
 const NO_INDEX =
-  "No index.html found. WebOS installs static web apps (HTML/CSS/JS). If this is a React/Vue project, install the built version (usually the 'dist' or 'build' folder).";
+  "No index.html found. FunDesk WEB-OS installs static web apps (HTML/CSS/JS). If this is a React/Vue project, install the built version (usually the 'dist' or 'build' folder).";
 const BUILD_DIR = /(^|\/)(dist|build|public|docs)$/;
 
 /** Picks the folder that holds the app: the shallowest index.html, preferring dist/build/docs over source folders. */
@@ -383,6 +384,7 @@ export async function install(info, { name, source = 'zip', sourceUrl = '', repl
     onProgress?.(++i / info.files.length);
   }
   let icon = await makeIconBlob(info);
+  if (icon) icon = await tidyImage(icon);
   if (icon && icon.size > 600 * 1024) icon = null;
   const app = {
     id,
@@ -437,10 +439,10 @@ export async function exportBackup(settingsObj, onProgress) {
 
 export async function importBackup(file, onProgress) {
   const zip = await JSZip.loadAsync(file).catch(() => {
-    throw new InstallError('This is not a WebOS backup file.');
+    throw new InstallError('This is not a FunDesk WEB-OS backup file.');
   });
   const mf = zip.file('webos-backup.json');
-  if (!mf) throw new InstallError('This is not a WebOS backup file.');
+  if (!mf) throw new InstallError('This is not a FunDesk WEB-OS backup file.');
   const data = JSON.parse(await mf.async('string'));
   let n = 0;
   for (const rec of data.apps || []) {

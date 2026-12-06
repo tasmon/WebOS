@@ -1,4 +1,4 @@
-// WebOS — PDF Reader (uses pdf.js, Apache-2.0). Pages are drawn only when you scroll to them, so big files stay fast.
+// FunDesk WEB-OS — PDF Reader (uses pdf.js, Apache-2.0). Pages are drawn only when you scroll to them, so big files stay fast.
 import { h, ico, toast, pickFile, promptBox } from './ui.js';
 
 let enginePromise = null;

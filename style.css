@@ -1,4 +1,4 @@
-/* WebOS — stylesheet. Themes, glass, desktop, windows, taskbar, panels, apps. */
+/* FunDesk WEB-OS — stylesheet. Themes, glass, desktop, windows, taskbar, panels, apps. */
 :root {
   --accent: #4f7cff;
   --accent-fg: #fff;
@@ -86,8 +86,8 @@ html[data-labels="off"] .dlabel { display: none; }
 
 /* app tile (shared) */
 .tile { width: var(--tile, 40px); height: var(--tile, 40px); border-radius: calc(var(--tile, 40px) * .28); display: grid; place-items: center; overflow: hidden; flex: none; color: #fff7ea; font-weight: 700; box-shadow: 0 4px 12px rgba(0, 0, 0, .26), inset 0 1px 0 rgba(255, 255, 255, .28), inset 0 -3px 0 rgba(0, 0, 0, .14); background: var(--surface-3); }
-.tile img { width: 100%; height: 100%; object-fit: cover; display: block; background: rgba(255, 255, 255, .92); padding: 12%; }
-.tile img.full { padding: 0; }
+.tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.tile img.plate { object-fit: contain; padding: 16%; background: rgba(255, 255, 255, .14); }
 .tile .ico { width: 100%; height: 100%; }
 .tile .ico svg { width: 52%; height: 52%; }
 .tile .ltr { font-size: calc(var(--tile, 40px) * .46); letter-spacing: -.02em; }

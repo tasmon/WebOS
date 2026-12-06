@@ -1,15 +1,15 @@
 <div align="center">
 
-<img src="icon-192.png" alt="WebOS logo" width="96" height="96">
+<img src="icon-192.png" alt="FunDesk WEB-OS logo" width="96" height="96">
 
-# WebOS (FunDesk WEB-OS)
+# FunDesk WEB-OS
 
 **A tiny operating system that lives in your browser.**
 Install websites as apps, open them in windows, add online services as shortcuts, and keep working offline.
 
-[![Open WebOS](https://img.shields.io/badge/Open-webos.asf.run-4f7cff?style=for-the-badge&logo=googlechrome&logoColor=white)](https://webos.asf.run)
+[![Open FunDesk WEB-OS](https://img.shields.io/badge/Open-webos.asf.run-4f7cff?style=for-the-badge&logo=googlechrome&logoColor=white)](https://webos.asf.run)
 
-[![Version](https://img.shields.io/badge/version-1.4.1-4f7cff?style=flat-square)](https://github.com/tasmon/WebOS)
+[![Version](https://img.shields.io/badge/version-1.5.0-4f7cff?style=flat-square)](https://github.com/tasmon/WebOS)
 [![License: MIT](https://img.shields.io/badge/license-MIT-64748b?style=flat-square)](LICENSE)
 [![Installable PWA](https://img.shields.io/badge/installable-PWA-8b5cf6?style=flat-square)](#-install-webos-itself)
 [![Works offline](https://img.shields.io/badge/works-offline-22c55e?style=flat-square)](#-works-offline)
@@ -26,9 +26,9 @@ Install websites as apps, open them in windows, add online services as shortcuts
 
 ---
 
-## What is WebOS?
+## What is FunDesk WEB-OS?
 
-WebOS gives you a desktop inside your web browser. Take almost any static website, the kind people upload to GitHub, and **install it as an app**. It gets its own icon, opens in its own window, and keeps working without internet. For online services such as web mail or chat pages, add a **shortcut** that opens them in their own browser tab.
+FunDesk WEB-OS gives you a desktop inside your web browser. Take almost any static website, the kind people upload to GitHub, and **install it as an app**. It gets its own icon, opens in its own window, and keeps working without internet. For online services such as web mail or chat pages, add a **shortcut** that opens them in their own browser tab.
 
 It also comes with a few useful apps built in, a Store full of apps shared by other people, themes and wallpapers, and a layout that works on phones, tablets and computers.
 
@@ -60,7 +60,7 @@ Use it to:
 | 🔒 **Lock it** | Optional PIN lock screen |
 | 💾 **Back up everything** | One file holds all your apps and settings |
 | 📱 **Works on phones** | Windows open full screen and you switch with the taskbar |
-| 📴 **Offline ready** | Installed apps and WebOS itself open without internet |
+| 📴 **Offline ready** | Installed apps and FunDesk WEB-OS itself open without internet |
 
 ---
 
@@ -75,10 +75,10 @@ Use it to:
 | **PDF Reader** | Read PDF files with smooth scrolling, zoom, page jump and fit-to-width |
 | **Tetris** | The classic falling blocks game, with keyboard, touch buttons and swipe controls |
 | **Settings** | Appearance, desktop, taskbar, windows, lock screen, storage and backups |
-| **Help** | A full guide inside WebOS |
+| **Help** | A full guide inside FunDesk WEB-OS |
 | **About** | Version, credits and a way to send a message to the admin |
 
-> **A note on websites in windows.** Many big sites (WhatsApp Web, Google, YouTube, GitHub and others) tell the browser never to show them inside another page. That is their own rule and WebOS cannot change it. Shortcuts and the Browser open those sites in their own browser tab instead, where they work normally.
+> **A note on websites in windows.** Many big sites (WhatsApp Web, Google, YouTube, GitHub and others) tell the browser never to show them inside another page. That is their own rule and FunDesk WEB-OS cannot change it. Shortcuts and the Browser open those sites in their own browser tab instead, where they work normally.
 
 ---
 
@@ -88,7 +88,7 @@ Some apps are really online services, for example `web.whatsapp.com`. You do not
 
 1. Right-click the desktop and choose **Add web shortcut** (or use the start menu).
 2. Type the website address. The name fills in for you.
-3. Choose how it opens. **In its own browser tab** is recommended and works for every site. **Inside a WebOS window** works for sites that allow it.
+3. Choose how it opens. **In its own browser tab** is recommended and works for every site. **Inside a FunDesk WEB-OS window** works for sites that allow it.
 4. Press **Add shortcut**. The icon appears on your desktop.
 
 You can also add a shortcut from the Browser (menu → *Add as an app*), edit one later from the App Manager, and find ready-made web apps in the Store.
@@ -102,7 +102,7 @@ You can also add a shortcut from the Browser (menu → *Add as an app*), edit on
 3. **Drag the ZIP onto the desktop.** Or click **Install app** and pick the file.
 4. **Press Install**, then double-click the new icon to open your app.
 
-You can also paste a GitHub address such as `owner/repo` or a full `github.com` link, and WebOS fetches the files and installs them for you.
+You can also paste a GitHub address such as `owner/repo` or a full `github.com` link, and FunDesk WEB-OS fetches the files and installs them for you.
 
 ---
 
@@ -125,9 +125,9 @@ If an app runs online already, for example on GitHub Pages or another host, add 
 
 Open **Store** on the desktop to find apps made by other people. Nothing appears in the Store until it has been reviewed.
 
-- **Two kinds of apps.** *GitHub apps* are installed into WebOS like any ZIP. *Web apps* are shortcuts that open an online app in its own browser tab.
+- **Two kinds of apps.** *GitHub apps* are installed into FunDesk WEB-OS like any ZIP. *Web apps* are shortcuts that open an online app in its own browser tab.
 - **Search, filter and sort** by most downloaded, top rated or newest.
-- **Ratings, downloads and comments** help you choose. A free WebOS account lets you rate and comment.
+- **Ratings, downloads and comments** help you choose. A free FunDesk WEB-OS account lets you rate and comment.
 - **Add in one tap.** GitHub apps are saved on your device. Web apps are added as desktop shortcuts.
 - **Ask for an app.** Create an account and press **Request an app**. Send a public GitHub repository, or a website address for an online app. A repository with no `index.html`, because it runs on GitHub Pages, Vercel or similar, is listed as a web app. The admin reviews every request.
 - **Become a reviewer.** Get 5 of your requested apps approved in a row and you can ask to become an app reviewer. Reviewers approve (which publishes the app) or reject requests from other people; their own apps are always checked by someone else. They cannot change or delete anything the admin added or decided.
@@ -156,13 +156,13 @@ Open the Store and press **My library** to see every installed app. **Check for 
 
 ## 🖥️ Desktop app for Windows and Linux
 
-WebOS also comes as a small desktop app that opens WebOS **full screen** in its own window (press F11 to leave or enter full screen). Installers (`.exe` for Windows, `.AppImage` and `.deb` for Linux) are built from the [`desktop/`](desktop) folder and published on the Releases page.
+FunDesk WEB-OS also comes as a small desktop app that opens FunDesk WEB-OS **full screen** in its own window (press F11 to leave or enter full screen). Installers (`.exe` for Windows, `.AppImage` and `.deb` for Linux) are built from the [`desktop/`](desktop) folder and published on the Releases page.
 
 ---
 
-## 📲 Install WebOS itself
+## 📲 Install FunDesk WEB-OS itself
 
-WebOS can be installed like a normal app, so it opens in its own window and works offline.
+FunDesk WEB-OS can be installed like a normal app, so it opens in its own window and works offline.
 
 - **Android (Chrome):** menu ⋮ → *Install app* or *Add to Home screen*
 - **iPhone (Safari):** Share → *Add to Home Screen*
@@ -205,9 +205,9 @@ https://webos.asf.run/#install=https://example.com/app.zip
 
 ## 🔐 Privacy
 
-- No account is needed to use WebOS. An account is only for rating, commenting, requesting apps and messaging the admin in the Store. No tracking, no analytics.
-- Apps run on the same address as WebOS, so they are not fully isolated from one another. **Only install apps from people you trust.**
-- Websites you open through shortcuts or the Browser are run by their own publishers, not by WebOS.
+- No account is needed to use FunDesk WEB-OS. An account is only for rating, commenting, requesting apps and messaging the admin in the Store. No tracking, no analytics.
+- Apps run on the same address as FunDesk WEB-OS, so they are not fully isolated from one another. **Only install apps from people you trust.**
+- Websites you open through shortcuts or the Browser are run by their own publishers, not by FunDesk WEB-OS.
 - The PIN lock keeps casual visitors out. It is not encryption.
 
 ---
@@ -243,7 +243,7 @@ https://webos.asf.run/#install=https://example.com/app.zip
 
 ## ❓ Quick answers
 
-**An app will not open.** WebOS needs service workers, which are switched off in private or incognito windows. Use a normal window.
+**An app will not open.** FunDesk WEB-OS needs service workers, which are switched off in private or incognito windows. Use a normal window.
 
 **The app window is blank.** The ZIP is probably source code. Install the `dist` or `build` folder instead.
 
@@ -251,19 +251,19 @@ https://webos.asf.run/#install=https://example.com/app.zip
 
 **A GitHub install fails.** The repository must be public. You can also download the ZIP and drop it in.
 
-**How do I update an app?** Install the newer ZIP again. WebOS offers to update it and keeps its saved data.
+**How do I update an app?** Install the newer ZIP again. FunDesk WEB-OS offers to update it and keeps its saved data.
 
 **How do I start over?** Settings → Storage & backup → Factory reset.
 
 ---
 
-## 🛠️ Make an app for WebOS
+## 🛠️ Make an app for FunDesk WEB-OS
 
-Want your app to look right inside WebOS, or listed in the Store? Read **[DEVELOPERS.md](DEVELOPERS.md)**.
+Want your app to look right inside FunDesk WEB-OS, or listed in the Store? Read **[DEVELOPERS.md](DEVELOPERS.md)**.
 
 ## 🤝 Feedback and contributions
 
-Found a bug or have an idea? Open an [issue](https://github.com/tasmon/WebOS/issues), message the admin from **About → Send feedback** in WebOS, or email [info@linkcore.xyz](mailto:info@linkcore.xyz). Pull requests are welcome.
+Found a bug or have an idea? Open an [issue](https://github.com/tasmon/WebOS/issues), message the admin from **About → Send feedback** in FunDesk WEB-OS, or email [info@linkcore.xyz](mailto:info@linkcore.xyz). Pull requests are welcome.
 
 ---
 

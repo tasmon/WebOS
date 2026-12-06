@@ -1,4 +1,4 @@
-// WebOS — Browser: open websites inside a WebOS window. Sites that refuse to be framed get a clear "open in new window" card.
+// FunDesk WEB-OS — Browser: open websites inside a FunDesk WEB-OS window. Sites that refuse to be framed get a clear "open in new window" card.
 import { h, ico, toast, showMenu } from './ui.js';
 import { settings } from './settings.js';
 import { tileColor } from './tile.js';
@@ -126,7 +126,7 @@ export function buildBrowser(host, startUrl) {
       { class: 'br-card' },
       h('div', { class: 'br-card-ico' }, ico('shield', 30)),
       h('h3', null, `${hostOf(url)} cannot be shown here`),
-      h('p', null, 'This site does not allow being opened inside another page. That is the site’s own rule, so WebOS cannot change it. You can still use it in its own window.'),
+      h('p', null, 'This site does not allow being opened inside another page. That is the site’s own rule, so FunDesk WEB-OS cannot change it. You can still use it in its own window.'),
       h('div', { class: 'row', style: 'justify-content:center' }, h('button', { class: 'btn primary', onclick: () => openPopup(url) }, ico('windows', 16), 'Open in its own window'), h('button', { class: 'btn', onclick: () => window.open(url, '_blank', 'noopener,noreferrer') }, ico('external', 16), 'New tab'), h('button', { class: 'btn', onclick: () => host.addShortcut({ url }) }, ico('shortcut', 16), 'Add as an app'))
     );
   }

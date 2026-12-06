@@ -1,4 +1,4 @@
-// WebOS — the shell: boot, desktop, taskbar, start menu, notifications, lock screen, app launching.
+// FunDesk WEB-OS — the shell: boot, desktop, taskbar, start menu, notifications, lock screen, app launching.
 import { logo } from './icons.js';
 import { h, ico, $, toast, modal, confirmBox, showMenu, closeMenu, download, promptBox } from './ui.js';
 import { OS } from './config.js';
@@ -7,6 +7,7 @@ import { applyWallpaper } from './wallpaper.js';
 import * as db from './db.js';
 import * as wm from './wm.js';
 import { appTile, systemTile, forgetIcon } from './tile.js';
+import { tidyImage } from './icon-pick.js';
 import { openInstaller, announceInstall, readDrop, hasDraggedFiles } from './install-ui.js';
 import { exportAppZip, InstallError } from './installer.js';
 import { buildAppManager } from './app-manager.js';
@@ -38,9 +39,23 @@ const SYS = {
   manager: { title: 'App Manager', icon: 'package', color: '#3a5ccc', w: 880, h: 580 },
   settings: { title: 'Settings', icon: 'settings', color: '#4b5563', w: 920, h: 620 },
   help: { title: 'Help', icon: 'help', color: '#e09f1f', w: 720, h: 620 },
-  about: { title: 'About WebOS', icon: 'info', color: '#0f9d8a', w: 480, h: 620 },
+  about: { title: 'About FunDesk WEB-OS', icon: 'info', color: '#0f9d8a', w: 480, h: 620 },
 };
 
+async function tidyIcons() {
+  // v1.5: one-time pass that trims white/transparent borders off icons already installed.
+  try {
+    if (!localStorage.getItem('webos.iconsTidy15')) {
+      for (const a of apps) {
+        if (a.icon && a.icon.size < 600 * 1024) {
+          const b = await tidyImage(a.icon);
+          if (b !== a.icon) { a.icon = b; await db.putApp(a); forgetIcon(a.id); }
+        }
+      }
+      localStorage.setItem('webos.iconsTidy15', '1');
+    }
+  } catch {}
+}
 const emitApps = () => appSubs.forEach((f) => f());
 async function reloadApps() {
   apps = await db.listApps();
@@ -244,7 +259,7 @@ async function openLinkApp(app, opts) {
   if (mode === 'tab') return void window.open(app.url, '_blank', 'noopener,noreferrer');
   if (mode === 'popup') return openPopup(app.url, app.width || 1100, app.height || 760);
   if (!(await canFrame(app.url))) {
-    toast(`${app.name} cannot be shown inside a WebOS window, so it opened in its own window.`);
+    toast(`${app.name} cannot be shown inside a FunDesk WEB-OS window, so it opened in its own window.`);
     return openPopup(app.url, app.width || 1100, app.height || 760);
   }
   const view = framedSite(app.url, { title: app.name, onExternal: () => openPopup(app.url, app.width || 1100, app.height || 760) });
@@ -267,7 +282,7 @@ async function openApp(app, opts = {}) {
   app = findApp(app.id) || app;
   if (app.kind === 'link') return openLinkApp(app, opts);
   if (!(await initSW())) {
-    toast('WebOS needs service workers to run apps. They may be disabled in private browsing or by your browser settings.', { kind: 'error', title: "Can't open app", timeout: 9000 });
+    toast('FunDesk WEB-OS needs service workers to run apps. They may be disabled in private browsing or by your browser settings.', { kind: 'error', title: "Can't open app", timeout: 9000 });
     return;
   }
   app.lastOpened = Date.now();
@@ -596,7 +611,7 @@ document.addEventListener('contextmenu', (e) => {
     { label: 'Change wallpaper', icon: 'image', onClick: () => openSystem('settings', 'appearance') },
     { label: 'Settings', icon: 'settings', onClick: () => openSystem('settings') },
     { label: 'Help', icon: 'help', onClick: () => openSystem('help') },
-    { label: 'About WebOS', icon: 'info', onClick: () => openSystem('about') },
+    { label: 'About FunDesk WEB-OS', icon: 'info', onClick: () => openSystem('about') },
   ]);
 });
 
@@ -659,7 +674,7 @@ function buildTaskbar() {
   netBtn = h('button', { class: 'tb-btn tb-hide-m', title: 'Network', 'aria-label': 'Network status', onclick: () => toast(navigator.onLine ? 'You are online.' : 'You are offline. Installed apps still work.', { kind: navigator.onLine ? 'success' : 'info' }) });
   bellBadge = h('span', { class: 'badge', hidden: true });
   const bell = h('button', { class: 'tb-btn', title: 'Notifications', 'aria-label': 'Notifications', onclick: () => togglePanel('notif') }, ico('bell', 18), bellBadge);
-  installBtn = h('button', { class: 'tb-btn', title: 'Install WebOS on this device', 'aria-label': 'Install WebOS', hidden: true, onclick: () => promptInstall() }, ico('download', 18));
+  installBtn = h('button', { class: 'tb-btn', title: 'Install FunDesk WEB-OS on this device', 'aria-label': 'Install FunDesk WEB-OS', hidden: true, onclick: () => promptInstall() }, ico('download', 18));
   const clock = h('button', { class: 'tb-btn tb-clock', title: 'Calendar', onclick: () => togglePanel('cal') }, time, date);
   const showDesk = h('button', { class: 'tb-btn tb-hide-m', title: 'Show desktop (Alt+D)', 'aria-label': 'Show desktop', onclick: () => wm.minimizeAll() }, ico('monitor', 18));
   const fsBtn = h('button', { class: 'tb-btn tb-hide-m', title: 'Full screen (F11)', 'aria-label': 'Toggle full screen', onclick: () => toggleFullscreen() }, ico('fullscreen', 18));
@@ -811,7 +826,7 @@ function startPanel() {
       { style: 'display:flex;gap:2px' },
       hasPin() && h('button', { class: 'btn ghost icon small', title: 'Lock', 'aria-label': 'Lock', onclick: () => (closePanel(), showLock()) }, ico('lock', 16)),
       h('button', { class: 'btn ghost icon small', title: 'Settings', 'aria-label': 'Settings', onclick: () => (closePanel(), openSystem('settings')) }, ico('settings', 16)),
-      h('button', { class: 'btn ghost icon small', title: 'Restart WebOS', 'aria-label': 'Restart', onclick: () => location.reload() }, ico('power', 16))
+      h('button', { class: 'btn ghost icon small', title: 'Restart FunDesk WEB-OS', 'aria-label': 'Restart', onclick: () => location.reload() }, ico('power', 16))
     )
   );
   return { el: h('div', { class: 'panel start glass' }, h('div', { class: 'panel-search' }, ico('search', 16), search), scroll, foot), btn: startBtn, focus: () => search.focus() };
@@ -973,7 +988,7 @@ function showLock() {
 function showWelcome() {
   const step = (n, t, d) => h('div', { style: 'display:flex;gap:.8rem;margin-top:.9rem' }, h('span', { class: 'chip ok', style: 'height:26px;width:26px;justify-content:center;flex:none' }, n), h('div', null, h('b', null, t), h('div', { class: 'hint' }, d)));
   return modal({
-    title: 'Welcome to WebOS',
+    title: 'Welcome to FunDesk WEB-OS',
     icon: 'zap',
     width: 480,
     content: h('div', null, h('p', { class: 'modal-text' }, 'A tiny operating system that lives in your browser. Install any static website as an app and run it in a window.'),
@@ -993,6 +1008,7 @@ async function boot() {
   tickClock();
   try {
     apps = await db.listApps();
+    await tidyIcons();
   } catch (e) {
     toast('Storage is unavailable in this browser mode. Apps cannot be installed.', { kind: 'error', timeout: 0 });
   }
@@ -1015,7 +1031,7 @@ async function boot() {
   if (settings.get('lockOnStart') && hasPin()) showLock();
   const hadInstallLink = location.hash.startsWith('#install='); // handleDeepLink clears the hash
   handleDeepLink();
-  record('Welcome to WebOS', 'Open the Store to find apps, or right-click the desktop to add a web shortcut. Tip: press Alt+A for the start menu.');
+  record('Welcome to FunDesk WEB-OS', 'Open the Store to find apps, or right-click the desktop to add a web shortcut. Tip: press Alt+A for the start menu.');
   if (settings.get('firstRun')) {
     settings.set('firstRun', false);
     if (!apps.length && !hadInstallLink) setTimeout(showWelcome, 450);

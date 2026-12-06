@@ -1,11 +1,11 @@
-// WebOS — user settings store (localStorage) + live application to the document.
+// FunDesk WEB-OS — user settings store (localStorage) + live application to the document.
 const KEY = 'webos.settings.v1';
 
 export const DEFAULTS = {
   // appearance
   theme: 'auto', // auto | light | dark
   accent: '#4f7cff',
-  wallpaper: 'dunes',
+  wallpaper: 'fun',
   wallpaperFit: 'cover', // cover | contain | center | tile
   customTone: 'dark',
   blur: true,
@@ -64,6 +64,7 @@ export const ACCENTS = [
 
 const art = (file, size = 'cover') => `url("/wallpapers/${file}.svg") center / ${size} no-repeat`;
 export const WALLPAPERS = {
+  fun: { name: 'Fun', tone: 'dark', css: art('fun') },
   dunes: { name: 'Dunes', tone: 'dark', css: art('dunes') },
   ridge: { name: 'Night ridge', tone: 'dark', css: art('ridge') },
   contour: { name: 'Contours', tone: 'dark', css: art('contour') },
@@ -74,9 +75,11 @@ export const WALLPAPERS = {
   graphite: { name: 'Graphite', tone: 'dark', css: art('graphite') },
   paper: { name: 'Paper', tone: 'light', css: art('paper') },
 };
-export const DEFAULT_WALLPAPER = 'dunes';
+export const DEFAULT_WALLPAPER = 'fun';
 
 let state = { ...DEFAULTS, ...load() };
+// v1.5: the old default wallpaper (Dunes) was replaced by Fun; move people over once.
+if (state.wallpaper === 'dunes' && !state.wpMigrated15) { state.wallpaper = 'fun'; state.wpMigrated15 = true; try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} }
 const subs = new Set();
 
 function load() {

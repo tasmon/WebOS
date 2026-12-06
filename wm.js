@@ -1,4 +1,4 @@
-// WebOS — window manager: drag, resize, snap, minimize, maximize, focus, iframe app windows.
+// FunDesk WEB-OS — window manager: drag, resize, snap, minimize, maximize, focus, iframe app windows.
 // API used by main.js: create, byKey, byFrame, list, activeWindow, focus, minimize, toggleMinimize,
 // minimizeAll, close, closeByApp, closeAll, setTitle, onChange, clearSavedSizes.
 import { h, ico, icon, confirmBox } from './ui.js';

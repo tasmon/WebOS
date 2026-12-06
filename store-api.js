@@ -1,4 +1,4 @@
-// WebOS — talks to the Store backend (/api/...). Cookies carry the sign-in; nothing is kept in JavaScript.
+// FunDesk WEB-OS — talks to the Store backend (/api/...). Cookies carry the sign-in; nothing is kept in JavaScript.
 export class ApiError extends Error {
   constructor(message, status, code) {
     super(message);

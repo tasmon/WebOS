@@ -1,4 +1,4 @@
-// WebOS — the "Install app" dialog (ZIP / folder / GitHub / link) and drag & drop helpers.
+// FunDesk WEB-OS — the "Install app" dialog (ZIP / folder / GitHub / link) and drag & drop helpers.
 import { h, ico, modal, pickFile, toast } from './ui.js';
 import * as inst from './installer.js';
 import { listApps } from './db.js';
@@ -281,7 +281,7 @@ export function openInstaller(opts = {}) {
       ),
       h('label', { class: 'field' }, h('span', { class: 'field-label' }, 'Name'), nameInput),
       modeBox,
-      h('div', { class: 'warn-box' }, ico('shield', 16), h('div', null, 'Only install apps you trust. Installed apps run inside WebOS and can read data from other apps stored in this browser.')),
+      h('div', { class: 'warn-box' }, ico('shield', 16), h('div', null, 'Only install apps you trust. Installed apps run inside FunDesk WEB-OS and can read data from other apps stored in this browser.')),
       status,
       h('div', { style: 'display:flex;justify-content:flex-end;gap:.5rem;margin-top:1.2rem' }, backBtn, installBtn)
     );

@@ -1,4 +1,4 @@
-// WebOS Store admin dashboard (/admin). Sign-in is checked by the server; nothing secret lives in this file.
+// FunDesk WEB-OS Store admin dashboard (/admin). Sign-in is checked by the server; nothing secret lives in this file.
 import { h } from './ui.js';
 import { get, post, del, ApiError } from './store-api.js';
 import { iconDataUrl } from './icon-pick.js';
@@ -99,7 +99,7 @@ async function start() {
     if (!health.db) warns.push('The database is not connected. In Vercel: Storage → Create → Upstash Redis → connect it to this project, then redeploy.');
     if (!health.adminPassword) warns.push('The admin password is not set. In Vercel: Settings → Environment Variables → add ADMIN_PASSWORD, then redeploy.');
   }
-  app.replaceChildren(h('div', { class: 'wrap' }, h('div', { class: 'card login' }, h('h1', null, 'WebOS Store admin'), ...warns.map((w) => h('div', { class: 'setup' }, w)), h('label', { class: 'f' }, 'Email', email), h('label', { class: 'f' }, 'Password', pw), err, go, h('a', { href: '/' }, '← Back to WebOS'))));
+  app.replaceChildren(h('div', { class: 'wrap' }, h('div', { class: 'card login' }, h('h1', null, 'FunDesk WEB-OS Store admin'), ...warns.map((w) => h('div', { class: 'setup' }, w)), h('label', { class: 'f' }, 'Email', email), h('label', { class: 'f' }, 'Password', pw), err, go, h('a', { href: '/' }, '← Back to FunDesk WEB-OS'))));
   pw.focus();
 }
 
@@ -114,7 +114,7 @@ async function dashboard() {
     await post('admin/logout').catch(() => {});
     start();
   };
-  app.replaceChildren(h('div', { class: 'wrap' }, h('div', { class: 'top' }, h('h1', null, 'WebOS Store admin'), h('a', { class: 'btn sm', href: '/' }, 'Open WebOS'), out), stats, tabs, body));
+  app.replaceChildren(h('div', { class: 'wrap' }, h('div', { class: 'top' }, h('h1', null, 'FunDesk WEB-OS Store admin'), h('a', { class: 'btn sm', href: '/' }, 'Open FunDesk WEB-OS'), out), stats, tabs, body));
 
   let ov = {};
   async function refresh() {
@@ -289,7 +289,7 @@ function addForm(body, refresh, done) {
   const cat = h('select', null, CATS.map((c) => h('option', { value: c }, c)));
   const feat = h('input', { type: 'checkbox' });
   const ic = iconField('');
-  const kindSel = h('select', { onchange: () => ((kind = kindSel.value), sync()) }, h('option', { value: 'repo' }, 'GitHub app (installed into WebOS)'), h('option', { value: 'link' }, 'Web app (opens a website in its own tab)'));
+  const kindSel = h('select', { onchange: () => ((kind = kindSel.value), sync()) }, h('option', { value: 'repo' }, 'GitHub app (installed into FunDesk WEB-OS)'), h('option', { value: 'link' }, 'Web app (opens a website in its own tab)'));
   const repoF = h('label', { class: 'f' }, 'GitHub repository', repo);
   const siteF = h('label', { class: 'f' }, 'Website address', site);
   const sync = () => { repoF.hidden = kind !== 'repo'; siteF.firstChild.textContent = kind === 'repo' ? 'Website address (only if the repository has no index.html)' : 'Website address'; };

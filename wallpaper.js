@@ -1,4 +1,4 @@
-// WebOS — wallpaper rendering and custom wallpaper upload.
+// FunDesk WEB-OS — wallpaper rendering and custom wallpaper upload.
 import { settings, WALLPAPERS, DEFAULT_WALLPAPER } from './settings.js';
 import { kvGet, kvSet, kvDel } from './db.js';
 

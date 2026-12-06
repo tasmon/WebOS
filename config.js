@@ -1,7 +1,8 @@
-// WebOS — global constants. Edit here to rebrand.
+// FunDesk WEB-OS — global constants. Edit here to rebrand.
 export const OS = {
-  name: 'WebOS',
-  version: '1.4.1',
+  name: 'FunDesk WEB-OS',
+  short: 'FunDesk',
+  version: '1.5.0',
   tagline: 'A tiny operating system that lives in your browser.',
   author: 'LinkCore XYZ',
   authorUrl: 'https://linkcore.xyz',

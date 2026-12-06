@@ -1,4 +1,4 @@
-// WebOS — Tetris: keyboard and touch controls, ghost piece, hold, next queue, levels and a saved best score.
+// FunDesk WEB-OS — Tetris: keyboard and touch controls, ghost piece, hold, next queue, levels and a saved best score.
 import { h, ico } from './ui.js';
 
 const W = 10;

@@ -1,4 +1,4 @@
-// WebOS — About window.
+// FunDesk WEB-OS — About window.
 import { h, ico } from './ui.js';
 import { logo } from './icons.js';
 import { OS } from './config.js';
@@ -16,7 +16,7 @@ export function buildAbout(host) {
   return h(
     'div',
     { class: 'about' },
-    h('div', { class: 'about-logo', role: 'img', 'aria-label': 'WebOS logo', html: logo(96) }),
+    h('div', { class: 'about-logo', role: 'img', 'aria-label': 'FunDesk WEB-OS logo', html: logo(96) }),
     h('h1', null, OS.name),
     h('div', { class: 'ver' }, `Version ${OS.version}`),
     h('p', { class: 'tag' }, OS.tagline + ' Install web apps from ZIP files, folders or GitHub, add websites as app shortcuts, and run them in windows — even offline.'),
@@ -39,8 +39,8 @@ export function buildAbout(host) {
         )
       ),
       row('globe', 'Website', OS.domain),
-      linkRow('file', 'Readme', 'What WebOS is, its built-in apps and the Store.', OS.repo + '#readme', 'Read'),
-      linkRow('package', 'Developer guide', 'How to build apps that run inside WebOS.', OS.repo + '/blob/main/DEVELOPERS.md', 'Open'),
+      linkRow('file', 'Readme', 'What FunDesk WEB-OS is, its built-in apps and the Store.', OS.repo + '#readme', 'Read'),
+      linkRow('package', 'Developer guide', 'How to build apps that run inside FunDesk WEB-OS.', OS.repo + '/blob/main/DEVELOPERS.md', 'Open'),
       h(
         'div',
         { class: 'row' },

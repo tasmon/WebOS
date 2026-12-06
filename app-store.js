@@ -1,11 +1,11 @@
-// WebOS — the Store: browse, install, rate and request apps. Only GitHub apps approved by the admin are listed.
+// FunDesk WEB-OS — the Store: browse, install, rate and request apps. Only GitHub apps approved by the admin are listed.
 import { iconDataUrl } from './icon-pick.js';
 import { h, ico, toast, confirmBox, promptBox } from './ui.js';
 import { OS } from './config.js';
 import { tileColor, appTile } from './tile.js';
 import { checkUpdates, updateApp, updateKind } from './library.js';
 
-// What the last update check found (kept while WebOS is open so the Library opens instantly).
+// What the last update check found (kept while FunDesk WEB-OS is open so the Library opens instantly).
 const lib = { states: new Map(), checkedAt: 0, errors: new Map() };
 import { get, post, del, ApiError } from './store-api.js';
 
@@ -343,7 +343,7 @@ export function buildStore(host, startArg) {
         h('div', { class: 'st-empty-ico' }, ico(totalAll ? 'search' : 'store', 34)),
         h('h3', null, totalAll ? 'No apps found' : 'The Store is just getting started'),
         h('p', null, totalAll ? 'Try a different word or category.' : 'No apps have been approved yet. Know a great static web app on GitHub? Request it.'),
-        h('div', { class: 'row' }, h('button', { class: 'btn primary', onclick: () => nav('submit') }, ico('plus', 16), 'Request an app'), h('a', { class: 'btn', href: MAIL('WebOS Store listing request'), }, ico('mail', 16), 'Email us'))
+        h('div', { class: 'row' }, h('button', { class: 'btn primary', onclick: () => nav('submit') }, ico('plus', 16), 'Request an app'), h('a', { class: 'btn', href: MAIL('FunDesk WEB-OS Store listing request'), }, ico('mail', 16), 'Email us'))
       );
     }
     search.addEventListener('input', () => {
@@ -384,7 +384,7 @@ export function buildStore(host, startArg) {
         h('div', { class: 'st-facts' }, facts.map(([v, l]) => h('div', null, h('b', null, v), h('span', null, l)))),
         h('h3', null, 'About this app'),
         h('p', { class: 'st-about' }, a.description),
-        h('div', { class: 'st-note' }, ico('shield', 16), h('span', null, isLink ? `This adds a shortcut that opens ${hostOf(a.url)} in its own browser tab. The website is run by its own publisher, not by WebOS, and it needs an internet connection.` : 'Apps run inside WebOS on this site and are not fully isolated. Listed apps are reviewed, but only install apps from publishers you trust.')),
+        h('div', { class: 'st-note' }, ico('shield', 16), h('span', null, isLink ? `This adds a shortcut that opens ${hostOf(a.url)} in its own browser tab. The website is run by its own publisher, not by FunDesk WEB-OS, and it needs an internet connection.` : 'Apps run inside FunDesk WEB-OS on this site and are not fully isolated. Listed apps are reviewed, but only install apps from publishers you trust.')),
         h('h3', null, 'Ratings and comments'),
         reviewsBox
       )
@@ -613,9 +613,9 @@ export function buildStore(host, startArg) {
   async function viewSubmit(body, _a, live) {
     await Promise.all([st.me === undefined ? loadMe() : 0, loadMeta()]);
     if (!live()) return;
-    const mailLink = h('a', { class: 'btn', href: MAIL('WebOS Store listing request', 'GitHub link or website:\nApp name:\nWhat it does:\n') }, ico('mail', 15), `Email ${OS.author.split(' ')[0]} instead`);
+    const mailLink = h('a', { class: 'btn', href: MAIL('FunDesk WEB-OS Store listing request', 'GitHub link or website:\nApp name:\nWhat it does:\n') }, ico('mail', 15), `Email ${OS.author.split(' ')[0]} instead`);
     if (!st.me) {
-      body.append(h('div', { class: 'st-center' }, h('div', { class: 'st-auth' }, h('div', { class: 'st-auth-ico' }, ico('key', 28)), h('h3', { class: 'st-h' }, 'Sign in to send a request'), h('p', { class: 'hint' }, 'A free WebOS account lets us keep track of requests and stops spam. You can also just send an email.'), h('button', { class: 'btn primary wide', onclick: () => replace('account', { next: 'submit', mode: 'register' }) }, 'Create an account'), h('button', { class: 'btn wide', onclick: () => replace('account', { next: 'submit' }) }, 'I already have an account'), mailLink)));
+      body.append(h('div', { class: 'st-center' }, h('div', { class: 'st-auth' }, h('div', { class: 'st-auth-ico' }, ico('key', 28)), h('h3', { class: 'st-h' }, 'Sign in to send a request'), h('p', { class: 'hint' }, 'A free FunDesk WEB-OS account lets us keep track of requests and stops spam. You can also just send an email.'), h('button', { class: 'btn primary wide', onclick: () => replace('account', { next: 'submit', mode: 'register' }) }, 'Create an account'), h('button', { class: 'btn wide', onclick: () => replace('account', { next: 'submit' }) }, 'I already have an account'), mailLink)));
       return;
     }
     let kind = 'repo';
@@ -658,7 +658,7 @@ export function buildStore(host, startArg) {
       seg.replaceChildren(...[['repo', 'GitHub app'], ['link', 'Website link']].map(([k, l]) => h('button', { type: 'button', class: k === kind ? 'on' : '', onclick: () => ((kind = k), draw()) }, l)));
       intro.replaceChildren(
         ico('info', 16),
-        h('span', null, kind === 'repo' ? 'Public GitHub repositories with an index.html (or a built dist/build folder) are installed into WebOS. If the repository has no index.html because the app runs online (GitHub Pages, Vercel…), add its website address and it is listed as a web app.' : 'Add any website or online app, such as web mail or a chat page. People get a shortcut that opens it in its own browser tab. The website must be public and must not need anything from the person other than signing in to it.')
+        h('span', null, kind === 'repo' ? 'Public GitHub repositories with an index.html (or a built dist/build folder) are installed into FunDesk WEB-OS. If the repository has no index.html because the app runs online (GitHub Pages, Vercel…), add its website address and it is listed as a web app.' : 'Add any website or online app, such as web mail or a chat page. People get a shortcut that opens it in its own browser tab. The website must be public and must not need anything from the person other than signing in to it.')
       );
       repoField.hidden = kind !== 'repo';
       siteField.querySelector('.field-label').textContent = kind === 'repo' ? 'Website address (only if the repository has no index.html)' : 'Website address';
@@ -761,7 +761,7 @@ export function buildStore(host, startArg) {
         list.replaceChildren(...(r.messages.length ? r.messages.map((m) => h('div', { class: 'fb-msg' }, h('div', { class: 'fb-h' }, h('b', null, m.subject), h('span', { class: 'chip ' + (m.status === 'done' ? 'ok' : '') }, m.status === 'done' ? 'Answered' : 'Sent')), h('div', { class: 'hint' }, `${TYPES.find((t) => t[0] === m.type)?.[1] || 'Message'} · ${ago(m.at)}`), h('p', { class: 'fb-body' }, m.message), m.reply && h('div', { class: 'fb-reply' }, h('b', null, 'Reply from the admin'), h('p', null, m.reply)))) : [h('p', { class: 'hint' }, 'You have not sent any messages yet.')]));
       } catch {}
     }
-    body.append(h('div', { class: 'st-center wide' }, h('div', { class: 'st-auth' }, h('p', { class: 'hint' }, 'Your message goes to the person who runs WebOS. Please do not include passwords.'), field('What is it about?', type), field('Title', subject), field('Message', msg), err, ok, go), h('div', { class: 'st-auth' }, h('h3', { class: 'st-h' }, 'Your messages'), list)));
+    body.append(h('div', { class: 'st-center wide' }, h('div', { class: 'st-auth' }, h('p', { class: 'hint' }, 'Your message goes to the person who runs FunDesk WEB-OS. Please do not include passwords.'), field('What is it about?', type), field('Title', subject), field('Message', msg), err, ok, go), h('div', { class: 'st-auth' }, h('h3', { class: 'st-h' }, 'Your messages'), list)));
     load();
   }
 
