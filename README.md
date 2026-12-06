@@ -2,7 +2,7 @@
 
 <img src="icon-192.png" alt="WebOS logo" width="96" height="96">
 
-# WebOS
+# WebOS (FunDesk WEB-OS)
 
 **A tiny operating system that lives in your browser.**
 Install websites as apps, open them in windows, add online services as shortcuts, and keep working offline.
